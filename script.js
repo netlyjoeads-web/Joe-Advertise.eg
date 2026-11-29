@@ -60,37 +60,6 @@ window.addEventListener('popstate', (e) => {
 })();
 
 /* =========================================================
-   2. Custom Desktop Cursor
-   ========================================================= */
-const cursor = document.getElementById('cursor');
-const ring = document.getElementById('cursorRing');
-let mx = 0, my = 0, rx = 0, ry = 0;
-document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-function animCursor() {
-  if (cursor && ring) {
-    cursor.style.left = mx + 'px';
-    cursor.style.top = my + 'px';
-    rx += (mx - rx) * 0.15;
-    ry += (my - ry) * 0.15;
-    ring.style.left = rx + 'px';
-    ring.style.top = ry + 'px';
-  }
-  requestAnimationFrame(animCursor);
-}
-animCursor();
-
-document.addEventListener('mouseover', e => {
-  if (!cursor || !ring) return;
-  if (e.target.closest('a, button, .skill-card, .service-card, .contact-pill, .reason-item, .gallery-orbit img')) {
-    cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
-    ring.style.width = '60px'; ring.style.height = '60px';
-  } else {
-    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
-    ring.style.width = '40px'; ring.style.height = '40px';
-  }
-});
-
-/* =========================================================
    3. Hero Interactive Robot Canvas
    ========================================================= */
 (function() {
@@ -234,7 +203,7 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
     const exDesc = document.getElementById('exitPopupDesc');
     if (exDesc) exDesc.textContent = 'سيب رقم الواتساب بتاعك قبل ما تمشي وهنبعتلك باقات الأسعار ونرد على كل استفساراتك فوراً.';
     const exBtn = document.getElementById('exitSubmitBtn');
-    if (exBtn) exBtn.textContent = 'ابعتولي التفاصيل واتساب';
+    if (exBtn) exBtn.textContent = 'ارسلنا التفاصيل واتساب';
     document.documentElement.setAttribute('dir', 'rtl');
     document.documentElement.setAttribute('lang', 'ar');
    
@@ -300,14 +269,14 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
     const heroTitle = document.querySelector('.hero-title');
     if (heroTitle) heroTitle.textContent = 'التصميم الجرافيك · منشئ إعلانات AI · تطوير المواقع الإلكترونية';
     const heroDesc = document.querySelector('.hero-desc');
-    if (heroDesc) heroDesc.textContent = 'تصميم جرافيك، تطوير المواقع الإلكترونية، وتصميم مشاهد تسويقية باستخدام أحدث تقنيات الذكاء الاصطناعي. نصمم هويات بصرية فاخرة للعلامات التجارية لرقي علامتك التجارية ومنحها حضورًا أكثر تميزًا.';
+    if (heroDesc) heroDesc.textContent = 'تصميم جرافيك، تطوير المواقع الإلكترونية، وتصميم مشاهد اعلانية باستخدام أحدث تقنيات الذكاء الاصطناعي. نصمم هويات بصرية فاخرة للعلامات التجارية لرقي علامتك التجارية ومنحها حضورًا أكثر تميزًا.';
     const heroBtn = document.querySelector('.hero .btn-primary');
     if (heroBtn) heroBtn.textContent = 'تواصل معنا';
 
     const skillsLabel = document.querySelector('#skills .section-label');
     if(skillsLabel) {
         skillsLabel.textContent = 'أرقامنا';
-        document.querySelector('#skills .section-title').textContent = 'بصمة تصنع الفارق\nحيث تتحول الرؤية إلى نتائج';
+        document.querySelector('#skills .section-title').textContent = '  \nحيث تتحول الرؤية إلى نتائج';
         const metricCards = document.querySelectorAll('#skills .skill-card');
         if(metricCards.length >= 3) {
             metricCards[0].querySelector('.skill-desc').textContent = 'عميل وثق بنا';
@@ -342,7 +311,7 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
         
         serviceCards[0].querySelector('.service-desc').textContent = 'تصميم محتوى بصري احترافي لمنصات التواصل الاجتماعي، وبناء هويات بصرية مميزة، وشعارات احترافية، وتصاميم عالية التحويل تساعد العلامات التجارية على النمو والتميز في مختلف القطاعات.';
         serviceCards[1].querySelector('.service-desc').textContent = 'تطوير واجهات ويب تفاعلية وإبداعية — مواقع بورتفوليو، صفحات هبوط، وتجارب مستخدم مبهرة بأحدث تقنيات الويب.';
-        serviceCards[2].querySelector('.service-desc').textContent = 'إنتاج إعلانات فيديو سينمائية وتعليقات صوتية واقعية بأحدث أدوات الذكاء الاصطناعي لتعزيز حملاتك التسويقية.';
+        serviceCards[2].querySelector('.service-desc').textContent = 'إنتاج إعلانات فيديو سينمائية وتعليقات صوتية واقعية بأحدث أدوات الذكاء الاصطناعي لتعزيز حملاتك الاعلانية.';
     }
 
     const contactPageTitle = document.querySelector('#contact-page .contact-header h1');
@@ -361,7 +330,7 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
         reasonCards[1].querySelector('p').textContent = 'نقدر قيمة الوقت في البيزنس. بمجرد اعتماد الأفكار واستلام تفاصيل المشروع، يبدأ التنفيذ فوراً لضمان تسليمك في وقت قياسي دون أي تنازل عن الجودة والاحترافية.';
 
         reasonCards[2].querySelector('h4').textContent = 'تصاميم تبيع — Direct Response';
-        reasonCards[2].querySelector('p').textContent = 'هدفنا ليس مجرد تقديم "تصميم جميل"، بل تصميم يحل مشكلة تسويقية يوصل رسالة يحكي قصة. سنقترح عليك أفكاراً وزوايا باستمرار للعب على سيكيولوجية العميل وتخدم رسالتك لضمان الوصول لأعلى وأفضل نتيجة ممكنة.';
+        reasonCards[2].querySelector('p').textContent = 'هدفنا ليس مجرد تقديم "تصميم جميل"، بل تصميم يحل مشكلة الاعلانية يوصل رسالة يحكي قصة. سنقترح عليك أفكاراً وزوايا باستمرار للعب على سيكيولوجية العميل وتخدم رسالتك لضمان الوصول لأعلى وأفضل نتيجة ممكنة.';
     }
 
     const backBtns = document.querySelectorAll('.back-btn');
@@ -855,7 +824,8 @@ document.addEventListener("DOMContentLoaded", function() {
     if (diff < 60) return isArabic ? 'الآن' : 'just now';
     if (diff < 3600) return Math.floor(diff/60) + (isArabic ? ' دقيقة' : 'm ago');
     if (diff < 86400) return Math.floor(diff/3600) + (isArabic ? ' ساعة' : 'h ago');
-    return Math.floor(diff/86400) + (isArabic ? ' يوم' : 'd ago');
+    const days = Math.floor(diff/86400);
+    return days + (isArabic ? ' يوم' : days === 1 ? ' day ago' : ' days ago');
   }
 
   async function loadReviews() {
