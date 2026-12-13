@@ -23,6 +23,21 @@ function navigateTo(pageName, addToHistory = true) {
     }
   });
 
+  const navActions = {
+    main: 'showMain',
+    services: 'showServices',
+    contact: 'showContact',
+    reviews: 'showReviews'
+  };
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    const expectedAction = navActions[targetPage];
+    const isActive = expectedAction &&
+      typeof link.onclick === 'function' &&
+      link.getAttribute('onclick')?.includes(expectedAction);
+    link.classList.toggle('active-nav', Boolean(isActive));
+  });
+
   const currentPage = window.location.hash.replace('#', '') || 'main';
   if (addToHistory && currentPage !== targetPage) {
     const newUrl = targetPage === 'main'
@@ -54,9 +69,7 @@ window.addEventListener('popstate', (e) => {
     : '#' + initialPage;
 
   history.replaceState({ page: initialPage }, '', initialUrl);
-  if (initialPage !== 'main') {
-    navigateTo(initialPage, false);
-  }
+  navigateTo(initialPage, false);
 })();
 
 /* =========================================================
@@ -209,6 +222,12 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
    
     const webDevTitle = document.getElementById('web-dev-title');
     if(webDevTitle) webDevTitle.textContent = 'تصميم وتطوير المواقع الإلكترونية';
+
+    const bosnaGrillWebTitle = document.getElementById('bosna-grill-web-title');
+    if(bosnaGrillWebTitle) bosnaGrillWebTitle.textContent = 'موقع Bosna Grill';
+
+    const bosnaGrillWebDesc = document.getElementById('bosna-grill-web-desc');
+    if(bosnaGrillWebDesc) bosnaGrillWebDesc.textContent = 'موقع مطعم عصري لعرض قائمة Bosna Grill وخيارات الطلب وتجربة تناول الطعام.';
 
     const openmartWebTitle = document.getElementById('openmart-web-title');
     if(openmartWebTitle) openmartWebTitle.textContent = 'متجر Openmart الإلكتروني';
@@ -388,6 +407,12 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
 
     const openmartWebTitleEn = document.getElementById('openmart-web-title');
     if(openmartWebTitleEn) openmartWebTitleEn.textContent = 'Openmart E-commerce Website';
+
+    const bosnaGrillWebTitleEn = document.getElementById('bosna-grill-web-title');
+    if(bosnaGrillWebTitleEn) bosnaGrillWebTitleEn.textContent = 'Bosna Grill Website';
+
+    const bosnaGrillWebDescEn = document.getElementById('bosna-grill-web-desc');
+    if(bosnaGrillWebDescEn) bosnaGrillWebDescEn.textContent = 'A modern restaurant website designed to showcase the Bosna Grill menu, delivery options, and dining experience.';
 
     const openmartWebDescEn = document.getElementById('openmart-web-desc');
     if(openmartWebDescEn) openmartWebDescEn.textContent = 'A bilingual online store designed to make browsing products and placing orders simple and convenient.';

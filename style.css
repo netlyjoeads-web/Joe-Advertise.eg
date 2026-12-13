@@ -515,6 +515,28 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; padding: 1.5rem 
 .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center;  }
 .nav-links a { color: var(--text); text-decoration: none; font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 1px; transition: all 0.3s; cursor: none; }
 .nav-links a:hover { color: var(--neon); text-shadow: 0 0 15px var(--neon); }
+.nav-links a.active-nav {
+  color: var(--neon);
+  text-shadow: 0 0 12px var(--neon);
+}
+.nav-links a.active-nav:not(.nav-cta)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.45rem;
+  height: 2px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent1), var(--neon));
+  box-shadow: 0 0 10px var(--neon);
+}
+.nav-links li { position: relative; }
+.nav-links a.nav-cta.active-nav {
+  background: var(--accent1);
+  color: #fff;
+  border-color: var(--neon);
+  box-shadow: 0 0 22px rgba(217,70,239,0.55);
+}
 .nav-cta { padding: 0.6rem 1.8rem; border: 1px solid var(--accent1); border-radius: 50px; background: linear-gradient(45deg, rgba(124,58,237,0.1), rgba(217,70,239,0.1)); transition: all 0.3s !important; }
 .nav-cta:hover { background: var(--accent1) !important; box-shadow: 0 0 25px rgba(124,58,237,0.5) !important; border-color: transparent; }
 
@@ -1967,5 +1989,96 @@ html, body, body * {
 
 html[lang="ar"] body,
 html[lang="ar"] body :not(i):not(svg):not([class*="fa-"]):not(.material-icons) {
+  font-family: 'Cairo', 'Outfit', sans-serif !important;
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] .hero-name,
+html[lang="ar"] .section-title,
+html[lang="ar"] .service-name,
+html[lang="ar"] .contact-reasons-title,
+html[lang="ar"] .exit-popup-title,
+html[lang="ar"] .callback-title,
+html[lang="ar"] .review-form-title {
   font-family: 'Lifta', 'Cairo', 'Outfit', sans-serif !important;
+}
+
+html[lang="ar"] #partytime-web-title,
+html[lang="ar"] #bosna-grill-web-title,
+html[lang="ar"] #openmart-web-title,
+html[lang="ar"] #new-web-title,
+html[lang="ar"] #web-info-title,
+html[lang="ar"] .hero-pill,
+html[lang="ar"] .hero-title,
+html[lang="ar"] .section-label,
+html[lang="ar"] .reason-body h4 {
+  font-family: 'Lifta', 'Cairo', 'Outfit', sans-serif !important;
+}
+
+html[lang="ar"] :is(h1, h2, h3, h4),
+html[lang="ar"] :is([class*="title"], [id*="-title"], [class*="name"], [class*="label"]) {
+  font-family: 'Lifta', 'Cairo', 'Outfit', sans-serif !important;
+}
+
+/* Arabic main headings use Lifta; descriptions and body copy use Cairo. */
+html[lang="ar"] :is(
+  .hero-name,
+  .hero-pill,
+  .hero-title,
+  .section-title,
+  .section-label,
+  .service-name,
+  .contact-reasons-title,
+  .reason-body h4,
+  .exit-popup-title,
+  .callback-title,
+  .review-form-title,
+  [class*="-title"],
+  [id*="-title"],
+  [class*="-name"],
+  [id*="-name"]
+) {
+  font-family: 'Lifta', 'Cairo', 'Outfit', sans-serif !important;
+}
+
+html[lang="ar"] :is(p, li, small, label, input, textarea, button, a) {
+  font-family: 'Cairo', 'Outfit', sans-serif !important;
+}
+
+/* Explicit Arabic heading targets used throughout the home and inner pages. */
+html[lang="ar"] #clients-title,
+html[lang="ar"] #skills .section-title,
+html[lang="ar"] #client-reviews-title,
+html[lang="ar"] #web-dev-title,
+html[lang="ar"] #partytime-web-title,
+html[lang="ar"] #openmart-web-title,
+html[lang="ar"] #new-web-title,
+html[lang="ar"] #web-info-title,
+html[lang="ar"] #social-media-title,
+html[lang="ar"] #branding-title,
+html[lang="ar"] #uniform-title,
+html[lang="ar"] #banner-title,
+html[lang="ar"] #our-work .section-title,
+html[lang="ar"] #services-page-title,
+html[lang="ar"] #contact-page .contact-header h1,
+html[lang="ar"] #reviews-page-title,
+html[lang="ar"] #reviews-page .section-title,
+html[lang="ar"] .service-name,
+html[lang="ar"] .reason-body h4,
+html[lang="ar"] .hero-name,
+html[lang="ar"] .hero-pill,
+html[lang="ar"] .hero-title,
+html[lang="ar"] .section-title,
+html[lang="ar"] .section-label {
+  font-family: 'Lifta', 'Cairo', 'Outfit', sans-serif !important;
+}
+
+html[lang="ar"] #services-page .service-name {
+  font-family: 'Lifta', 'Cairo', 'Outfit', sans-serif !important;
+}
+
+html[lang="ar"] #services-page .service-desc {
+  font-family: 'Cairo', 'Outfit', sans-serif !important;
 }
