@@ -193,8 +193,10 @@ function toggleLang() {
   const exitInput = document.getElementById('exitPhoneInput');
 
   if (isArabic) {
-    const heroPill = document.querySelector('.hero-pill');
-if (heroPill) heroPill.textContent = 'أفكار إبداعية. نتائج قوية.';
+const heroHeadlineStart = document.getElementById('heroHeadlineStart');
+if (heroHeadlineStart) heroHeadlineStart.textContent = 'نحوّل الأفكار';
+const heroHeadlineEnd = document.getElementById('heroHeadlineEnd');
+if (heroHeadlineEnd) heroHeadlineEnd.textContent = 'إلى تجـارب.';
 const btnSolid = document.querySelector('.btn-hero-solid');
 if (btnSolid) btnSolid.textContent = 'ابدأ مشروعك';
 const btnOutline = document.querySelector('.btn-hero-outline');
@@ -285,12 +287,10 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
       navLinks[4].textContent = 'تواصل معنا';
     }
     
-    const heroTitle = document.querySelector('.hero-title');
-    if (heroTitle) heroTitle.textContent = 'التصميم الجرافيك · منشئ إعلانات AI · تطوير المواقع الإلكترونية';
     const heroDesc = document.querySelector('.hero-desc');
-    if (heroDesc) heroDesc.textContent = 'تصميم جرافيك، تطوير المواقع الإلكترونية، وتصميم مشاهد اعلانية باستخدام أحدث تقنيات الذكاء الاصطناعي. نصمم هويات بصرية فاخرة للعلامات التجارية لرقي علامتك التجارية ومنحها حضورًا أكثر تميزًا.';
-    const heroBtn = document.querySelector('.hero .btn-primary');
-    if (heroBtn) heroBtn.textContent = 'تواصل معنا';
+    if (heroDesc) heroDesc.textContent = 'نجمع بين الإبداع والتكنولوجيا لمساعدة الشركات على التميز. من التصميم الجرافيكي المؤثر والهويات البصرية إلى المواقع المخصصة والإعلانات المدعومة بالذكاء الاصطناعي، نحوّل الأفكار إلى تجارب رقمية هادفة.';
+    const heroBtn = document.querySelector('.hero .btn-hero-solid');
+    if (heroBtn) heroBtn.textContent = 'ابدأ مشروعك';
 
     const skillsLabel = document.querySelector('#skills .section-label');
     if(skillsLabel) {
@@ -378,8 +378,10 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
     if (sliderStatus) sliderStatus.textContent = 'لسه مفيش آراء معتمدة';
 
   } else {
-    const heroPillEn = document.querySelector('.hero-pill');
-if (heroPillEn) heroPillEn.textContent = 'Creative Ideas. Powerful Results.';
+const heroHeadlineStartEn = document.getElementById('heroHeadlineStart');
+if (heroHeadlineStartEn) heroHeadlineStartEn.textContent = 'We Turn Ideas';
+const heroHeadlineEndEn = document.getElementById('heroHeadlineEnd');
+if (heroHeadlineEndEn) heroHeadlineEndEn.textContent = 'Into Experiences.';
 const btnSolidEn = document.querySelector('.btn-hero-solid');
 if (btnSolidEn) btnSolidEn.textContent = 'Start a Project';
 const btnOutlineEn = document.querySelector('.btn-hero-outline');
@@ -471,12 +473,10 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
       navLinks[4].textContent = 'Contact Us';
     }
     
-    const heroTitle = document.querySelector('.hero-title');
-    if (heroTitle) heroTitle.textContent = 'Graphic Design · AI Ads · Web Development';
     const heroDesc = document.querySelector('.hero-desc');
-    if (heroDesc) heroDesc.textContent = 'Graphic Design, Web Developer & AI creator. We engineer premium brand identities and cinematic AI commercials that elevate your business.';
-    const heroBtn = document.querySelector('.hero .btn-primary');
-    if (heroBtn) heroBtn.textContent = 'Contact us';
+    if (heroDesc) heroDesc.textContent = 'We bring creativity and technology together to help businesses stand out. From impactful graphic design and brand identities to custom websites and AI-powered advertising, we turn ideas into meaningful digital experiences.';
+    const heroBtn = document.querySelector('.hero .btn-hero-solid');
+    if (heroBtn) heroBtn.textContent = 'Start a Project';
 
     const skillsLabelEn = document.querySelector('#skills .section-label');
     if(skillsLabelEn) {
