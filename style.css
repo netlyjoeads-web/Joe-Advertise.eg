@@ -1369,8 +1369,27 @@ html[lang="ar"] .web-value-line {
   font-weight: 900;
 }
 @media (max-width: 700px) {
-  .web-value-grid { grid-template-columns: 1fr; }
-  .web-value-card { min-height: 165px; }
+  .web-value-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .web-value-card {
+    min-height: 138px;
+    padding: 1rem 0.65rem;
+  }
+  .web-value-icon {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 0.6rem;
+  }
+  .web-value-card h4 {
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+  .web-value-card p {
+    font-size: 0.68rem;
+    line-height: 1.45;
+  }
   .web-value-wrap { margin-bottom: 3.5rem; }
   .web-dev-heading-row {
     align-items: flex-end;
