@@ -224,8 +224,30 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
    
     const webDevTitle = document.getElementById('web-dev-title');
     if(webDevTitle) webDevTitle.textContent = 'تصميم وتطوير المواقع الإلكترونية';
+    const webDevIntro = document.getElementById('web-dev-intro');
+    if(webDevIntro) webDevIntro.textContent = 'نصمّم ونطوّر مواقع إلكترونية وحلولًا رقمية مخصصة تساعد أعمالك على النمو. من مواقع الشركات والمتاجر الإلكترونية المصممة لزيادة التحويلات، إلى أنظمة الطلب الذكية ولوحات التحكم القوية، نبني كل مشروع بما يناسب هويتك وأهدافك وتجربة عملائك.';
     const webValueLine = document.getElementById('web-value-line');
     if(webValueLine) webValueLine.textContent = 'لــمــاذا تـتـعاون معنـــا ؟';
+    const webCategoryTexts = {
+      'web-category-ordering': 'أنظمة الطلب',
+      'web-category-ordering-desc': 'أنظمة طلب ذكية للمطاعم',
+      'web-category-ecommerce': 'متاجر إلكترونية',
+      'web-category-ecommerce-desc': 'متاجر إلكترونية وكتالوجات منتجات',
+      'web-category-business': 'مواقع الشركات',
+      'web-category-business-desc': 'مواقع الشركات والخدمات',
+      'web-category-admin': 'لوحات التحكم',
+      'web-category-admin-desc': 'أدوات إدارة الأعمال',
+      'web-showcase-bosna-type': 'موقع مطعم',
+      'web-showcase-partytime-type': 'موقع أعمال',
+      'web-showcase-openmart-type': 'متجر إلكتروني',
+      'web-showcase-savor-type': 'نظام طلبات',
+      'web-showcase-fastfood-name': 'نظام طلب ذكي',
+      'web-showcase-fastfood-type': 'تجربة رقمية'
+    };
+    Object.entries(webCategoryTexts).forEach(([id, text]) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = text;
+    });
     const webFeatureTexts = {
       'web-feature-responsive-title': 'تصميم متجاوب',
       'web-feature-responsive-desc': 'تجربة متناسقة وواضحة على الموبايل والتابلت وجميع الشاشات.',
@@ -467,8 +489,30 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
 
     const webDevTitleEn = document.getElementById('web-dev-title');
     if(webDevTitleEn) webDevTitleEn.textContent = 'Website Design & Development';
+    const webDevIntroEn = document.getElementById('web-dev-intro');
+    if(webDevIntroEn) webDevIntroEn.textContent = 'We design and develop custom websites and digital solutions that help businesses grow. From high-converting business websites and online stores to smart ordering systems and powerful admin dashboards, every project is built around your brand, goals, and customer experience.';
     const webValueLineEn = document.getElementById('web-value-line');
     if(webValueLineEn) webValueLineEn.textContent = 'Why Work With Us ?';
+    const webCategoryTextsEn = {
+      'web-category-ordering': 'Ordering Systems',
+      'web-category-ordering-desc': 'Smart restaurant ordering',
+      'web-category-ecommerce': 'E-commerce Websites',
+      'web-category-ecommerce-desc': 'Online stores & product catalogs',
+      'web-category-business': 'Business Websites',
+      'web-category-business-desc': 'Corporate & service websites',
+      'web-category-admin': 'Admin Dashboards',
+      'web-category-admin-desc': 'Business management tools',
+      'web-showcase-bosna-type': 'Restaurant website',
+      'web-showcase-partytime-type': 'Business website',
+      'web-showcase-openmart-type': 'E-commerce',
+      'web-showcase-savor-type': 'Ordering system',
+      'web-showcase-fastfood-name': 'Smart Ordering',
+      'web-showcase-fastfood-type': 'Digital experience'
+    };
+    Object.entries(webCategoryTextsEn).forEach(([id, text]) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = text;
+    });
     const webFeatureTextsEn = {
       'web-feature-responsive-title': 'Responsive Design',
       'web-feature-responsive-desc': 'Pixel-perfect experiences across every screen and device.',
@@ -1357,5 +1401,27 @@ if (botFace) {
     const x = (e.clientX / window.innerWidth - 0.5) * 18;
     const y = (e.clientY / window.innerHeight - 0.5) * 14;
     botFace.style.transform = `translate(${x}px, ${y}px)`;
+  });
+}
+
+if ('IntersectionObserver' in window) {
+  const revealTargets = document.querySelectorAll(
+    '#web-dev-section .web-dev-heading-row, #web-dev-section .web-value-card, ' +
+    '#web-dev-section .web-showcase-card, #web-dev-section .web-project-category, ' +
+    '#web-dev-section .web-demo-info-fix, #web-dev-section .web-demo-card'
+  );
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.12 });
+
+  revealTargets.forEach((element, index) => {
+    element.classList.add('web-reveal-ready');
+    element.style.transitionDelay = `${(index % 5) * 75}ms`;
+    revealObserver.observe(element);
   });
 }
