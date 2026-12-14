@@ -224,6 +224,22 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
    
     const webDevTitle = document.getElementById('web-dev-title');
     if(webDevTitle) webDevTitle.textContent = 'تصميم وتطوير المواقع الإلكترونية';
+    const webValueLine = document.getElementById('web-value-line');
+    if(webValueLine) webValueLine.textContent = 'لــمــاذا تـتـعاون معنـــا ؟';
+    const webFeatureTexts = {
+      'web-feature-responsive-title': 'تصميم متجاوب',
+      'web-feature-responsive-desc': 'تجربة متناسقة وواضحة على الموبايل والتابلت وجميع الشاشات.',
+      'web-feature-performance-title': 'سرعة وأداء عالي',
+      'web-feature-performance-desc': 'تحميل أسرع، تفاعل سلس، وتجربة تحوّل الزيارة إلى تواصل حقيقي.',
+      'web-feature-management-title': 'إدارة سهلة',
+      'web-feature-management-desc': 'تحكم بسيط وتحديثات مرنة بعد إطلاق الموقع بدون تعقيد.',
+      'web-feature-smart-title': 'وظائف ذكية',
+      'web-feature-smart-desc': 'مميزات مبنية على هدف مشروعك لتحوّل الزوار إلى عملاء فعليين.'
+    };
+    Object.entries(webFeatureTexts).forEach(([id, text]) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = text;
+    });
 
     const bosnaGrillWebTitle = document.getElementById('bosna-grill-web-title');
     if(bosnaGrillWebTitle) bosnaGrillWebTitle.textContent = 'موقع Bosna Grill';
@@ -451,6 +467,22 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
 
     const webDevTitleEn = document.getElementById('web-dev-title');
     if(webDevTitleEn) webDevTitleEn.textContent = 'Website Design & Development';
+    const webValueLineEn = document.getElementById('web-value-line');
+    if(webValueLineEn) webValueLineEn.textContent = 'Why Work With Us';
+    const webFeatureTextsEn = {
+      'web-feature-responsive-title': 'Responsive Design',
+      'web-feature-responsive-desc': 'Pixel-perfect experiences across every screen and device.',
+      'web-feature-performance-title': 'High Performance',
+      'web-feature-performance-desc': 'Fast loading, smooth interactions, and stronger conversions.',
+      'web-feature-management-title': 'Easy Management',
+      'web-feature-management-desc': 'Simple updates and clear control after your website launches.',
+      'web-feature-smart-title': 'Smart Functionality',
+      'web-feature-smart-desc': 'Purpose-built features that turn visitors into real customers.'
+    };
+    Object.entries(webFeatureTextsEn).forEach(([id, text]) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = text;
+    });
     
     const webDevLabelEn = document.getElementById('web-dev-label');
     if(webDevLabelEn) webDevLabelEn.textContent = 'LIVE DEMO PREVIEW';
