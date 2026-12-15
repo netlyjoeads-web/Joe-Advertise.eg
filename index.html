@@ -107,9 +107,24 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="grid-bg"></div>
-<div class="aurora"><div class="aurora-blob"></div><div class="aurora-blob"></div></div>
+<div class="luxury-bg" aria-hidden="true">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="bg-stardust"></div>
+  <div class="bg-noise"></div>
+  <div class="bg-spotlight" id="bgSpotlight"></div>
+</div>
+<div class="luxury-bg" aria-hidden="true">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="bg-stardust"></div>
+  <div class="bg-noise"></div>
+  <div class="bg-spotlight" id="bgSpotlight"></div>
+</div>
 
+<div class="content">
 <div class="content">
   <!-- زرار طلب معاودة الاتصال فوق الواتساب -->
 <button type="button" class="callback-float" id="callbackFloatBtn" aria-label="اطلب مكالمة أو رسالة واتساب" title="سيب رقمك وهنكلمك">
@@ -475,20 +490,77 @@
       </div>
     </section>
 
-    <section id="client-reviews-preview">
+<section id="client-reviews-preview">
       <div class="section-inner">
         <p class="section-label">CLIENT REVIEWS</p>
         <h2 id="client-reviews-title" class="section-title">What Our Clients Say</h2>
-        <div class="reviews-slider" aria-label="Client reviews carousel">
+        
+        <div class="iphone-reviews-wrapper">
           <button type="button" class="reviews-slider-btn prev" id="reviewsPrev" aria-label="Previous review">&#8592;</button>
-          <div class="reviews-slider-viewport">
-            <div class="reviews-slider-track" id="reviewsSliderTrack">
-              <div class="reviews-slider-empty" id="reviewsSliderStatus">Loading reviews...</div>
+          
+          <div class="iphone-mockup">
+            <!-- الأزرار الجانبية للآيفون -->
+            <div class="iphone-btn-silent"></div>
+            <div class="iphone-btn-vol-up"></div>
+            <div class="iphone-btn-vol-down"></div>
+            <div class="iphone-btn-power"></div>
+
+            <div class="iphone-screen">
+              <!-- شريط الحالة والـ Dynamic Island -->
+              <div class="iphone-status-bar" dir="ltr">
+                <span class="iphone-time">9:41</span>
+                <div class="iphone-dynamic-island">
+                  <span class="island-camera"></span>
+                </div>
+                <div class="iphone-status-icons">
+                  <svg width="15" height="10" viewBox="0 0 17 11" fill="currentColor"><path d="M1 7.5h2v3H1v-3zm3.5-2h2v5h-2v-5zm3.5-2.5h2v7.5H8V3zm3.5-2.5h2v10h-2V.5z"/></svg>
+                  <svg width="14" height="10" viewBox="0 0 16 12" fill="currentColor"><path d="M8 9.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-3.6-2.1a5.2 5.2 0 0 1 7.2 0l1.1-1.1a6.8 6.8 0 0 0-9.4 0l1.1 1.1zm-2.5-2.5a8.8 8.8 0 0 1 12.2 0l1.1-1.1a10.4 10.4 0 0 0-14.4 0l1.1 1.1z"/></svg>
+                  <div class="iphone-battery"><div class="iphone-battery-level"></div></div>
+                </div>
+              </div>
+
+              <!-- هيدر الشات -->
+              <div class="iphone-chat-header" dir="ltr">
+                <div class="chat-header-info">
+                  <div class="chat-avatar">
+                    <img src="logo.webp" alt="Joe Advertise">
+                    <span class="online-dot"></span>
+                  </div>
+                  <div class="chat-meta">
+                    <div class="chat-title-row">
+                      <strong>Joe Advertise</strong>
+                      <svg class="verified-badge" viewBox="0 0 24 24" width="14" height="14"><path fill="#38bdf8" d="M12 2L14.8 4.2L18.4 3.8L19.5 7.2L22.5 9.2L21.5 12.6L22.5 16L19.5 18L18.4 21.4L14.8 21L12 23.2L9.2 21L5.6 21.4L4.5 18L1.5 16L2.5 12.6L1.5 9.2L4.5 7.2L5.6 3.8L9.2 4.2L12 2Z"/><path fill="#fff" d="M10.2 15.6L7.4 12.8L8.8 11.4L10.2 12.8L15.2 7.8L16.6 9.2L10.2 15.6Z"/></svg>
+                    </div>
+                    <span class="chat-subtitle" id="iphoneChatSubtitle">Client Feedback • Verified</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- جسم الشات (السلايدر) -->
+              <div class="iphone-chat-body">
+                <div class="chat-date-pill" id="iphoneChatPill">Verified Reviews</div>
+                <div class="reviews-slider-viewport">
+                  <div class="reviews-slider-track" id="reviewsSliderTrack">
+                    <div class="reviews-slider-empty" id="reviewsSliderStatus">Loading reviews...</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- شريط الكتابة السفلي + المؤشر -->
+              <div class="iphone-chat-footer" dir="ltr">
+                <a href="#reviews" onclick="showReviews(); return false;" class="iphone-input-bar">
+                  <span id="iphoneInputPlaceholder">Write your review...</span>
+                  <span class="iphone-send-btn">↑</span>
+                </a>
+                <div class="iphone-home-indicator"></div>
+              </div>
             </div>
           </div>
+
           <button type="button" class="reviews-slider-btn next" id="reviewsNext" aria-label="Next review">&#8594;</button>
-          <div class="reviews-slider-dots" id="reviewsSliderDots" aria-label="Review slides"></div>
         </div>
+
+        <div class="reviews-slider-dots" id="reviewsSliderDots" aria-label="Review slides"></div>
       </div>
     </section>
 

@@ -193,6 +193,12 @@ function toggleLang() {
   const exitInput = document.getElementById('exitPhoneInput');
 
   if (isArabic) {
+    const chatSub = document.getElementById('iphoneChatSubtitle');
+    if (chatSub) chatSub.textContent = 'آراء العملاء • موثّق';
+    const chatPill = document.getElementById('iphoneChatPill');
+    if (chatPill) chatPill.textContent = 'تقييمات حقيقية';
+    const chatInput = document.getElementById('iphoneInputPlaceholder');
+    if (chatInput) chatInput.textContent = 'اكتب رأيك وتجربتك...';
 const heroHeadlineStart = document.getElementById('heroHeadlineStart');
 if (heroHeadlineStart) heroHeadlineStart.textContent = 'نحوّل الأفكار';
 const heroHeadlineEnd = document.getElementById('heroHeadlineEnd');
@@ -416,6 +422,12 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
     if (sliderStatus) sliderStatus.textContent = 'لسه مفيش آراء معتمدة';
 
   } else {
+    const chatSubEn = document.getElementById('iphoneChatSubtitle');
+    if (chatSubEn) chatSubEn.textContent = 'Client Feedback • Verified';
+    const chatPillEn = document.getElementById('iphoneChatPill');
+    if (chatPillEn) chatPillEn.textContent = 'Verified Reviews';
+    const chatInputEn = document.getElementById('iphoneInputPlaceholder');
+    if (chatInputEn) chatInputEn.textContent = 'Write your review...';
 const heroHeadlineStartEn = document.getElementById('heroHeadlineStart');
 if (heroHeadlineStartEn) heroHeadlineStartEn.textContent = 'We Turn Ideas';
 const heroHeadlineEndEn = document.getElementById('heroHeadlineEnd');
@@ -875,14 +887,28 @@ document.addEventListener("DOMContentLoaded", function() {
       nextBtn.hidden = true;
       return;
     }
-    sliderTrack.innerHTML = reviews.map(r => `
-      <div class="review-card">
-        <div class="review-stars">${'★'.repeat(r.rating || 5)}${'☆'.repeat(5 - (r.rating || 5))}</div>
-        <div class="review-text">${escapeHtml(r.comment)}</div>
-        <div class="review-name">${escapeHtml(r.name)}</div>
-        <div class="review-date">${timeAgo(r.created_at)}</div>
-      </div>
-    `).join('');
+sliderTrack.innerHTML = reviews.map(r => {
+      const safeName = escapeHtml(r.name || 'Client');
+      const initial = safeName.trim().charAt(0).toUpperCase();
+      return `
+        <div class="review-card">
+          <div class="chat-bubble-box">
+            <div class="chat-bubble-header">
+              <div class="chat-sender-info">
+                <div class="chat-sender-avatar">${initial}</div>
+                <div class="review-name">${safeName}</div>
+              </div>
+              <div class="review-stars">${'★'.repeat(r.rating || 5)}${'☆'.repeat(5 - (r.rating || 5))}</div>
+            </div>
+            <div class="review-text">${escapeHtml(r.comment)}</div>
+            <div class="chat-bubble-footer">
+              <span class="review-date">${timeAgo(r.created_at)}</span>
+              <span class="chat-read-ticks">✓✓</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
     sliderDots.innerHTML = reviews.map((_, index) => `<button type="button" class="reviews-slider-dot${index === 0 ? ' active' : ''}" aria-label="Review ${index + 1}"></button>`).join('');
     sliderDots.querySelectorAll('button').forEach((dot, index) => dot.addEventListener('click', () => { showReview(index, reviews); resetAutoSlide(reviews); }));
     currentReview = 0;
@@ -1425,3 +1451,19 @@ if ('IntersectionObserver' in window) {
     revealObserver.observe(element);
   });
 }
+(function initBgSpotlight() {
+  const spotlight = document.getElementById('bgSpotlight');
+  if (!spotlight || window.matchMedia('(pointer: coarse)').matches) return;
+
+  let ticking = false;
+  document.addEventListener('mousemove', (e) => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        spotlight.style.setProperty('--mx', `${e.clientX}px`);
+        spotlight.style.setProperty('--my', `${e.clientY}px`);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+})();
