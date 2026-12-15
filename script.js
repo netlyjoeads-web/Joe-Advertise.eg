@@ -77,7 +77,7 @@ window.addEventListener('popstate', (e) => {
    ========================================================= */
 (function() {
   const canvas = document.getElementById('robotCanvas');
-  if (!canvas) return;
+  if (!canvas || window.innerWidth <= 1000) return;
   const ctx = canvas.getContext('2d');
   let mouseX = canvas.width / 2, mouseY = canvas.height / 2;
   let targetHeadX = 0, targetHeadY = 0; let currentHeadX = 0, currentHeadY = 0; let t = 0;
@@ -858,25 +858,12 @@ document.addEventListener("DOMContentLoaded", function() {
   let currentReview = 0;
   let autoSlideTimer;
 
-  function updateSliderHeight() {
-    if (!sliderTrack || !sliderTrack.parentElement) return;
-    if (window.matchMedia('(max-width: 900px)').matches) {
-      const currentCard = sliderTrack.querySelectorAll('.review-card')[currentReview];
-      if (currentCard) sliderTrack.parentElement.style.height = `${currentCard.offsetHeight}px`;
-    } else {
-      sliderTrack.parentElement.style.removeProperty('height');
-    }
-  }
-
   function showReview(index, reviews) {
     if (!sliderTrack || !reviews.length) return;
     currentReview = (index + reviews.length) % reviews.length;
-    sliderTrack.style.transform = `translateX(-${currentReview * 100}%)`;
-    updateSliderHeight();
+    sliderTrack.style.transform = `translate3d(-${currentReview * 100}%, 0, 0)`;
     sliderDots.querySelectorAll('button').forEach((dot, dotIndex) => dot.classList.toggle('active', dotIndex === currentReview));
   }
-
-  window.addEventListener('resize', updateSliderHeight);
 
   function renderReviewSlider(reviews) {
     if (!sliderTrack) return;

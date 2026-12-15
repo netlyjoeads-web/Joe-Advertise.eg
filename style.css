@@ -1297,24 +1297,25 @@ section { padding: 8rem 4rem; }
   overflow: hidden;
   width: 100%;
 }
-
 .reviews-slider-track {
   display: flex;
-  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  align-items: stretch;
   direction: ltr;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-
-/* فقاعة رسالة العميل جوه الآيفون */
 .iphone-screen .review-card {
+  flex: 0 0 100%;
   min-width: 100%;
   box-sizing: border-box;
   background: transparent;
   border: none;
   box-shadow: none;
   padding: 4px 6px;
-  transform: none !important;
+  transform: translateZ(0);
 }
-
 .chat-bubble-box {
   background: linear-gradient(145deg, rgba(35, 17, 68, 0.95), rgba(22, 10, 44, 0.95));
   border: 1px solid rgba(168, 85, 247, 0.35);
@@ -1558,33 +1559,10 @@ body.light-mode .iphone-home-indicator {
     font-size: 1.1rem;
   }
 }
-.reviews-slider-viewport { overflow: hidden; border-radius: 16px; }
-.reviews-slider-track { display: flex; transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1); direction: ltr; }
-.reviews-slider .review-card { min-width: 100%; box-sizing: border-box; min-height: 230px; display: flex; flex-direction: column; justify-content: center; text-align: center; direction: ltr; }
-.reviews-slider .review-text { max-width: 620px; margin: 0 auto 1.2rem; }
-.reviews-slider-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 1px solid var(--accent1); border-radius: 50%; background: rgba(9, 4, 18, 0.85); color: var(--neon); font-size: 1.5rem; line-height: 1; cursor: none; transition: all 0.3s; z-index: 2; }
-.reviews-slider-btn:hover { background: var(--neon); color: #fff; box-shadow: 0 0 20px rgba(217,70,239,0.45); }
-.reviews-slider-btn.prev { left: 0; }
-.reviews-slider-btn.next { right: 0; }
-.reviews-slider-empty { min-height: 150px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted); }
-.reviews-slider-dots { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1.5rem; }
-.reviews-slider-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,0.25); cursor: none; transition: all 0.3s; }
-.reviews-slider-dot.active { width: 24px; border-radius: 8px; background: var(--neon); box-shadow: 0 0 10px var(--neon); }
-
 @media (max-width: 900px) {
-  #reviews-section { padding: 4rem 1.2rem 3rem; }
+  #reviews-section, #reviews-page { padding: 4rem 1.2rem 3rem; }
   .reviews-grid { grid-template-columns: 1fr; }
   .review-form-wrap { padding: 1.5rem; }
-  .reviews-slider { padding: 0 3.2rem; }
-  .reviews-slider-track { align-items: flex-start; }
-  .reviews-slider .review-card {
-    min-height: 0;
-    justify-content: flex-start;
-    padding: 1.1rem 1rem;
-  }
-  .reviews-slider .review-stars { margin-bottom: 0.5rem; }
-  .reviews-slider .review-text { line-height: 1.6; margin-bottom: 0.8rem; }
-  .reviews-slider-viewport { transition: height 0.3s ease; }
 }
 
 #contact-page, #services-page, #reviews-page {
