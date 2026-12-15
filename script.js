@@ -858,10 +858,17 @@ document.addEventListener("DOMContentLoaded", function() {
   let currentReview = 0;
   let autoSlideTimer;
 
-  function showReview(index, reviews) {
+function showReview(index, reviews) {
     if (!sliderTrack || !reviews.length) return;
     currentReview = (index + reviews.length) % reviews.length;
     sliderTrack.style.transform = `translate3d(-${currentReview * 100}%, 0, 0)`;
+    
+    // ضبط ارتفاع السلايدر ليتناسب مع التعليق المعروض حالياً فقط
+    const activeCard = sliderTrack.children[currentReview];
+    if (activeCard && sliderTrack.parentElement) {
+      sliderTrack.parentElement.style.height = activeCard.offsetHeight + 'px';
+    }
+
     sliderDots.querySelectorAll('button').forEach((dot, dotIndex) => dot.classList.toggle('active', dotIndex === currentReview));
   }
 
