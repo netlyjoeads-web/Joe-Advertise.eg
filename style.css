@@ -3319,7 +3319,9 @@ html[dir="rtl"] .hero .hero-pill {
   @media (prefers-reduced-motion: reduce) {
     .web-device-frame,
     .web-device-button,
-    .web-open-site {
+    .web-open-site,
+    #web-showcase .web-showcase-details,
+    #web-showcase .web-showcase-preview-column {
       transition: none;
     }
   }
@@ -3353,6 +3355,13 @@ html[dir="rtl"] .hero .hero-pill {
     min-width: 0;
     color: var(--text);
     text-align: start;
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+
+  .web-showcase.is-transitioning .web-showcase-details,
+  .web-showcase.is-transitioning .web-showcase-preview-column {
+    opacity: 0.62;
+    transform: translateY(4px);
   }
 
   .web-showcase-stepper {
@@ -3499,6 +3508,7 @@ html[dir="rtl"] .hero .hero-pill {
 
   .web-showcase-preview-column {
     min-width: 0;
+    transition: opacity 220ms ease, transform 220ms ease;
   }
 
   #web-showcase .web-device-toolbar {

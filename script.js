@@ -133,6 +133,7 @@ window.addEventListener('popstate', (e) => {
   const autoRotateSpeed = -0.7; 
   let velocity = autoRotateSpeed; 
   let isHovered = false;
+  let animationFrameId = null;
 
   wrapper.addEventListener('mouseenter', () => { isHovered = true; });
   wrapper.addEventListener('mouseleave', () => { isHovered = false; isDragging = false; });
@@ -171,9 +172,18 @@ window.addEventListener('popstate', (e) => {
     }
     currentAngle += velocity;
     orbit.style.transform = `rotateY(${currentAngle}deg)`;
-    requestAnimationFrame(animateCarousel);
+    animationFrameId = requestAnimationFrame(animateCarousel);
   }
-  animateCarousel();
+
+  const orbitVisibilityObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && animationFrameId === null) {
+      animationFrameId = requestAnimationFrame(animateCarousel);
+    } else if (!entry.isIntersecting && animationFrameId !== null) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
+    }
+  });
+  orbitVisibilityObserver.observe(wrapper);
 })();
 
 /* =========================================================
@@ -843,6 +853,14 @@ document.addEventListener("DOMContentLoaded", function() {
     const previousLabel = { ar: 'المشروع السابق', en: 'Previous project' };
     const nextLabel = { ar: 'المشروع التالي', en: 'Next project' };
     let activeProject = 0;
+    let autoplayTimeout;
+    let scrollIdleTimeout;
+    let transitionTimeout;
+    let projectScrolled = false;
+    let isScrolling = false;
+    let isShowcaseVisible = false;
+    const autoplayDelay = 10000;
+    const scrolledAutoplayDelay = 60000;
     const deviceViewports = {
       desktop: { width: 1280, height: 720 },
       tablet: { width: 768, height: 1024 },
@@ -876,7 +894,15 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     function renderProject(index) {
-      activeProject = (index + showcaseProjects.length) % showcaseProjects.length;
+      const nextProject = (index + showcaseProjects.length) % showcaseProjects.length;
+      if (nextProject !== activeProject) {
+        window.clearTimeout(transitionTimeout);
+        showcase.classList.add('is-transitioning');
+        transitionTimeout = window.setTimeout(() => {
+          showcase.classList.remove('is-transitioning');
+        }, 220);
+      }
+      activeProject = nextProject;
       const project = showcaseProjects[activeProject];
       const language = document.documentElement.lang === 'ar' ? 'ar' : 'en';
       count.textContent = `${String(activeProject + 1).padStart(2, '0')} / ${String(showcaseProjects.length).padStart(2, '0')}`;
@@ -912,11 +938,50 @@ document.addEventListener("DOMContentLoaded", function() {
       openLink.href = project.url;
     }
 
+    function advanceToNextProject() {
+      if (!isShowcaseVisible) return;
+      if (isScrolling) {
+        autoplayTimeout = window.setTimeout(advanceToNextProject, 250);
+        return;
+      }
+
+      projectScrolled = false;
+      renderProject(activeProject + 1);
+      scheduleNextProject();
+    }
+
+    function scheduleNextProject(delay = autoplayDelay) {
+      window.clearTimeout(autoplayTimeout);
+      if (!isShowcaseVisible) return;
+      autoplayTimeout = window.setTimeout(advanceToNextProject, delay);
+    }
+
+    function pauseAutoplayWhileScrolling() {
+      if (!isShowcaseVisible) return;
+      isScrolling = true;
+      window.clearTimeout(scrollIdleTimeout);
+      scrollIdleTimeout = window.setTimeout(() => { isScrolling = false; }, 250);
+      if (projectScrolled) return;
+
+      projectScrolled = true;
+      scheduleNextProject(scrolledAutoplayDelay);
+    }
+
     projectButtons.forEach((button, index) => {
-      button.addEventListener('click', () => renderProject(index));
+      button.addEventListener('click', () => {
+        if (index !== activeProject) {
+          projectScrolled = false;
+        }
+        renderProject(index);
+        scheduleNextProject(projectScrolled ? scrolledAutoplayDelay : autoplayDelay);
+      });
     });
     showcase.querySelectorAll('.web-showcase-arrow').forEach(button => {
-      button.addEventListener('click', () => renderProject(activeProject + Number(button.dataset.step)));
+      button.addEventListener('click', () => {
+        projectScrolled = false;
+        renderProject(activeProject + Number(button.dataset.step));
+        scheduleNextProject();
+      });
     });
     deviceButtons.forEach(button => {
       button.addEventListener('click', () => {
@@ -928,11 +993,24 @@ document.addEventListener("DOMContentLoaded", function() {
           deviceButton.classList.toggle('is-active', isActive);
           deviceButton.setAttribute('aria-pressed', String(isActive));
         });
+        scheduleNextProject(projectScrolled ? scrolledAutoplayDelay : autoplayDelay);
       });
     });
 
     renderProject(activeProject);
-    window.setInterval(() => renderProject(activeProject + 1), 5000);
+    const showcaseVisibilityObserver = new IntersectionObserver(([entry]) => {
+      const visible = entry.isIntersecting;
+      if (visible === isShowcaseVisible) return;
+
+      isShowcaseVisible = visible;
+      if (visible) {
+        scheduleNextProject(projectScrolled ? scrolledAutoplayDelay : autoplayDelay);
+      } else {
+        window.clearTimeout(autoplayTimeout);
+      }
+    }, { threshold: 0.15 });
+    showcaseVisibilityObserver.observe(showcase);
+    window.addEventListener('scroll', pauseAutoplayWhileScrolling, { passive: true });
     fitDevicePreview();
     window.addEventListener('resize', fitDevicePreview);
     let lastPreviewScreenWidth = 0;
