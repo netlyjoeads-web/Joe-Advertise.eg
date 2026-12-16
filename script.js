@@ -836,192 +836,96 @@ document.addEventListener("DOMContentLoaded", function() {
 
   }
 
-  const showcase = document.getElementById('web-showcase');
-  if (showcase) {
-    const projectButtons = showcase.querySelectorAll('.web-project-option');
-    const deviceButtons = showcase.querySelectorAll('.web-device-button');
-    const frame = document.getElementById('web-showcase-frame');
-    const previewScreen = document.getElementById('web-showcase-screen');
-    const previewFrame = document.getElementById('web-showcase-iframe');
-    const openLink = document.getElementById('web-showcase-open');
-    const count = document.getElementById('web-showcase-count');
-    const type = document.getElementById('web-showcase-type');
-    const title = document.getElementById('web-showcase-title');
-    const description = document.getElementById('web-showcase-description');
-    const url = document.getElementById('web-showcase-url');
-    const features = document.getElementById('web-showcase-features');
-    const previousLabel = { ar: 'المشروع السابق', en: 'Previous project' };
-    const nextLabel = { ar: 'المشروع التالي', en: 'Next project' };
-    let activeProject = 0;
-    let autoplayTimeout;
-    let scrollIdleTimeout;
-    let transitionTimeout;
-    let projectScrolled = false;
-    let isScrolling = false;
-    let isShowcaseVisible = false;
-    const autoplayDelay = 10000;
-    const scrolledAutoplayDelay = 60000;
-    const deviceViewports = {
-      desktop: { width: 1280, height: 720 },
-      tablet: { width: 768, height: 1024 },
-      mobile: { width: 390, height: 790 }
-    };
-
-    function fitDevicePreview() {
-      const viewport = deviceViewports[frame.dataset.device];
-      const screenWidth = previewScreen.clientWidth;
-      if (!screenWidth) return;
-
-      const scale = Math.min(1, screenWidth / viewport.width);
-      previewFrame.style.width = `${viewport.width}px`;
-      previewFrame.style.height = `${viewport.height}px`;
-      previewFrame.style.transform = `scale(${scale})`;
-      const frameStyle = getComputedStyle(frame);
-      const frameChrome = [
-        'paddingTop',
-        'paddingBottom',
-        'borderTopWidth',
-        'borderBottomWidth'
-      ].reduce((total, property) => total + parseFloat(frameStyle[property]), 0);
-      const previewHeight = viewport.height * scale;
-      const mobileStatusHeight = frame.dataset.device === 'mobile'
-        ? frame.clientWidth * 164 / 1283
-        : 0;
-      const mobileFrameHeight = frame.dataset.device === 'mobile'
-        ? (previewHeight + mobileStatusHeight) / (1 - 104 / 2660)
-        : previewHeight + frameChrome;
-      frame.style.height = `${Math.ceil(mobileFrameHeight)}px`;
-    }
-
-    function renderProject(index) {
-      const nextProject = (index + showcaseProjects.length) % showcaseProjects.length;
-      if (nextProject !== activeProject) {
-        window.clearTimeout(transitionTimeout);
-        showcase.classList.add('is-transitioning');
-        transitionTimeout = window.setTimeout(() => {
-          showcase.classList.remove('is-transitioning');
-        }, 220);
-      }
-      activeProject = nextProject;
-      const project = showcaseProjects[activeProject];
+const projectsStack = document.getElementById('web-projects-stack');
+  if (projectsStack) {
+    function renderProjectsStack() {
       const language = document.documentElement.lang === 'ar' ? 'ar' : 'en';
-      count.textContent = `${String(activeProject + 1).padStart(2, '0')} / ${String(showcaseProjects.length).padStart(2, '0')}`;
-      type.textContent = project.type[language];
-      title.textContent = project.name;
-      description.textContent = project.description[language];
-      url.textContent = project.domain;
-      frame.dataset.project = project.id;
-      if (previewFrame.getAttribute('src') !== project.url) {
-        previewFrame.setAttribute('src', project.url);
-      }
-      previewFrame.title = `${project.name} live website preview`;
-      features.replaceChildren(...project.features[language].map(feature => {
-        const chip = document.createElement('span');
-        chip.className = 'web-showcase-feature';
-        chip.textContent = feature;
-        return chip;
-      }));
-      features.setAttribute('aria-label', language === 'ar' ? 'مميزات المشروع' : 'Project features');
-      showcase.querySelector('.web-project-picker').setAttribute('aria-label', language === 'ar' ? 'اختر مشروعًا' : 'Choose a project');
-      showcase.querySelectorAll('.web-showcase-arrow').forEach(button => {
-        const isPrevious = button.dataset.step === '-1';
-        button.setAttribute('aria-label', (isPrevious ? previousLabel : nextLabel)[language]);
-      });
+      projectsStack.innerHTML = showcaseProjects.map(project => `
+        <article class="web-project-row">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+            <div>
+              <span class="web-showcase-type">${project.type[language]}</span>
+              <h4 style="margin: 0.4rem 0 0; font-size: 1.8rem; color: var(--text);">${project.name}</h4>
+            </div>
+            <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="web-open-site" style="margin: 0;">
+              ${language === 'ar' ? 'زيارة الموقع' : 'Open Website'}
+            </a>
+          </div>
+          <p style="color: var(--muted); margin-bottom: 1rem; line-height: 1.7;">${project.description[language]}</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;">
+            ${project.features[language].map(f => `<span class="web-showcase-feature">${f}</span>`).join('')}
+          </div>
 
-      projectButtons.forEach((button, buttonIndex) => {
-        const isActive = buttonIndex === activeProject;
-        button.classList.toggle('is-active', isActive);
-        button.setAttribute('aria-pressed', String(isActive));
-        button.setAttribute('aria-label', language === 'ar' ? `معاينة موقع ${showcaseProjects[buttonIndex].name}` : `Preview ${showcaseProjects[buttonIndex].name} website`);
-      });
+          <!-- أزرار التبديل بين الكمبيوتر والتابلت والموبايل -->
+          <div class="web-device-toolbar" role="group" aria-label="${language === 'ar' ? 'اختر جهاز المعاينة' : 'Preview device'}" style="border-radius: 999px; width: fit-content; margin: 0 auto 1rem;">
+            <button type="button" class="web-device-button is-active" data-device="desktop">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              <span class="web-device-label">${deviceLabels.desktop[language]}</span>
+            </button>
+            <button type="button" class="web-device-button" data-device="tablet">
+              <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+              <span class="web-device-label">${deviceLabels.tablet[language]}</span>
+            </button>
+            <button type="button" class="web-device-button" data-device="mobile">
+              <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+              <span class="web-device-label">${deviceLabels.mobile[language]}</span>
+            </button>
+          </div>
 
-      openLink.href = project.url;
-    }
+          <div class="web-showcase-browser">
+            <div class="web-showcase-browser-bar">
+              <div class="web-showcase-browser-dots"><i></i><i></i><i></i></div>
+              <div class="web-showcase-address"><span class="web-showcase-lock">🔒</span><span>${project.domain}</span></div>
+              <div class="web-showcase-browser-actions">↗</div>
+            </div>
+            <div class="web-showcase-viewport">
+              <div class="web-device-frame" data-device="desktop">
+                <!-- شريط حالة التابلت والموبايل (الساعة + الشبكة + البطارية) -->
+                <div class="web-device-status">
+                  <span style="font-weight:700;">9:41</span>
+                  <div class="web-device-status-icons">
+                    <svg viewBox="0 0 17 11"><path d="M1 7.5h2v3H1v-3zm3.5-2h2v5h-2v-5zm3.5-2.5h2v7.5H8V3zm3.5-2.5h2v10h-2V.5z"/></svg>
+                    <svg viewBox="0 0 16 12"><path d="M8 9.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-3.6-2.1a5.2 5.2 0 0 1 7.2 0l1.1-1.1a6.8 6.8 0 0 0-9.4 0l1.1 1.1zm-2.5-2.5a8.8 8.8 0 0 1 12.2 0l1.1-1.1a10.4 10.4 0 0 0-14.4 0l1.1 1.1z"/></svg>
+                    <svg viewBox="0 0 24 12"><rect x="1" y="1" width="19" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="15" height="6" rx="1" class="web-device-battery-charge"/><path d="M22 4v4a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1z"/></svg>
+                  </div>
+                </div>
+                <!-- كاميرا التابلت -->
+                <div class="web-device-island"><span class="web-device-island-camera"></span></div>
 
-    function advanceToNextProject() {
-      if (!isShowcaseVisible) return;
-      if (isScrolling) {
-        autoplayTimeout = window.setTimeout(advanceToNextProject, 250);
-        return;
-      }
+                <div class="web-device-screen">
+                  <div class="web-device-content">
+                    <iframe src="${project.url}" title="${project.name}" loading="lazy" class="web-live-iframe"></iframe>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
 
-      projectScrolled = false;
-      renderProject(activeProject + 1);
-      scheduleNextProject();
-    }
+      projectsStack.querySelectorAll('.web-project-row').forEach(row => {
+        const buttons = row.querySelectorAll('.web-device-button');
+        const frame = row.querySelector('.web-device-frame');
 
-    function scheduleNextProject(delay = autoplayDelay) {
-      window.clearTimeout(autoplayTimeout);
-      if (!isShowcaseVisible) return;
-      autoplayTimeout = window.setTimeout(advanceToNextProject, delay);
-    }
-
-    function pauseAutoplayWhileScrolling() {
-      if (!isShowcaseVisible) return;
-      isScrolling = true;
-      window.clearTimeout(scrollIdleTimeout);
-      scrollIdleTimeout = window.setTimeout(() => { isScrolling = false; }, 250);
-      if (projectScrolled) return;
-
-      projectScrolled = true;
-      scheduleNextProject(scrolledAutoplayDelay);
-    }
-
-    projectButtons.forEach((button, index) => {
-      button.addEventListener('click', () => {
-        if (index !== activeProject) {
-          projectScrolled = false;
+        function applyDevice(device) {
+          buttons.forEach(button => {
+            const isActive = button.dataset.device === device;
+            button.classList.toggle('is-active', isActive);
+            button.setAttribute('aria-pressed', String(isActive));
+          });
+          row.dataset.device = device;
+          frame.dataset.device = device;
         }
-        renderProject(index);
-        scheduleNextProject(projectScrolled ? scrolledAutoplayDelay : autoplayDelay);
-      });
-    });
-    showcase.querySelectorAll('.web-showcase-arrow').forEach(button => {
-      button.addEventListener('click', () => {
-        projectScrolled = false;
-        renderProject(activeProject + Number(button.dataset.step));
-        scheduleNextProject();
-      });
-    });
-    deviceButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        frame.dataset.device = button.dataset.device;
-        previewFrame.setAttribute('scrolling', 'auto');
-        fitDevicePreview();
-        deviceButtons.forEach(deviceButton => {
-          const isActive = deviceButton === button;
-          deviceButton.classList.toggle('is-active', isActive);
-          deviceButton.setAttribute('aria-pressed', String(isActive));
+
+        applyDevice('desktop');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => applyDevice(btn.dataset.device));
         });
-        scheduleNextProject(projectScrolled ? scrolledAutoplayDelay : autoplayDelay);
       });
-    });
+    }
 
-    renderProject(activeProject);
-    const showcaseVisibilityObserver = new IntersectionObserver(([entry]) => {
-      const visible = entry.isIntersecting;
-      if (visible === isShowcaseVisible) return;
-
-      isShowcaseVisible = visible;
-      if (visible) {
-        scheduleNextProject(projectScrolled ? scrolledAutoplayDelay : autoplayDelay);
-      } else {
-        window.clearTimeout(autoplayTimeout);
-      }
-    }, { threshold: 0.15 });
-    showcaseVisibilityObserver.observe(showcase);
-    window.addEventListener('scroll', pauseAutoplayWhileScrolling, { passive: true });
-    fitDevicePreview();
-    window.addEventListener('resize', fitDevicePreview);
-    let lastPreviewScreenWidth = 0;
-    const previewScreenObserver = new ResizeObserver(() => {
-      const screenWidth = previewScreen.clientWidth;
-      if (screenWidth === lastPreviewScreenWidth) return;
-      lastPreviewScreenWidth = screenWidth;
-      fitDevicePreview();
-    });
-    previewScreenObserver.observe(previewScreen);
-    new MutationObserver(() => renderProject(activeProject)).observe(document.documentElement, {
+    renderProjectsStack();
+    new MutationObserver(renderProjectsStack).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['lang']
     });
