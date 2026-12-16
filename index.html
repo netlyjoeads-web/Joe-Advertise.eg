@@ -643,8 +643,7 @@
         </div>
 
         <div class="web-demo-container" id="web-projects">
-
-          <div class="web-demo-info-fix" style="margin-top: 1rem; margin-bottom: 1.5rem;">
+          <div class="web-demo-info-fix web-showcase-heading">
             <span class="web-value-divider web-projects-divider" aria-hidden="true"></span>
             <h3 id="web-projects-title" class="web-value-line web-projects-heading">
               <svg class="web-projects-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -654,6 +653,97 @@
               <span id="web-projects-title-text">Our Latest Projects</span>
             </h3>
             <span class="web-value-divider web-projects-divider" aria-hidden="true"></span>
+          </div>
+          <div class="web-showcase" id="web-showcase">
+            <div class="web-showcase-details" dir="auto">
+              <div class="web-showcase-stepper">
+                <span class="web-showcase-count" id="web-showcase-count">01 / 06</span>
+                <span class="web-showcase-step-line" aria-hidden="true"></span>
+                <button class="web-showcase-arrow" type="button" data-step="-1" aria-label="Previous project">&#8592;</button>
+                <button class="web-showcase-arrow" type="button" data-step="1" aria-label="Next project">&#8594;</button>
+              </div>
+              <p class="web-showcase-type" id="web-showcase-type">Restaurant website</p>
+              <h3 class="web-showcase-title" id="web-showcase-title">Bosna Grill</h3>
+              <span class="web-showcase-accent" aria-hidden="true"></span>
+              <p class="web-showcase-description" id="web-showcase-description">A complete restaurant digital experience designed to showcase the menu, simplify ordering, and connect with customers.</p>
+              <div class="web-showcase-features" id="web-showcase-features" aria-label="Project features"></div>
+              <div class="web-project-picker" role="group" aria-label="Choose a project">
+                <button class="web-project-option is-active" type="button" data-project="bosna" aria-pressed="true">
+                  <img src="Bosna Grill — Portfolio Case Study - slide 1.png" alt="" loading="lazy">
+                  <span>Bosna Grill</span>
+                </button>
+                <button class="web-project-option" type="button" data-project="partytime" aria-pressed="false">
+                  <img src="partytimewebsite (1).png" alt="" loading="lazy">
+                  <span>PartyTime</span>
+                </button>
+                <button class="web-project-option" type="button" data-project="openmart" aria-pressed="false">
+                  <img src="openmartegypt1.png" alt="" loading="lazy">
+                  <span>OpenMart</span>
+                </button>
+                <button class="web-project-option" type="button" data-project="savor" aria-pressed="false">
+                  <img src="savor1.png" alt="" loading="lazy">
+                  <span>Savor</span>
+                </button>
+                <button class="web-project-option" type="button" data-project="nar-spice" aria-pressed="false">
+                  <img src="nar.png" alt="" loading="lazy">
+                  <span>Nar &amp; Spice</span>
+                </button>
+                <button class="web-project-option" type="button" data-project="photo-editor" aria-pressed="false">
+                  <img src="https://photoeditor-joeadvertise.vercel.app/app-icon-192.png" alt="" loading="lazy">
+                  <span>Photo Editor</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="web-showcase-preview-column">
+              <div class="web-device-toolbar" role="group" aria-label="Preview device">
+                <button class="web-device-button is-active" type="button" data-device="desktop" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="14" rx="2"></rect><path d="M8 21h8M12 17.5V21"></path></svg>
+                  <span class="web-device-label">Desktop</span>
+                </button>
+                <button class="web-device-button" type="button" data-device="tablet" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"></rect><path d="M11 18.5h2"></path></svg>
+                  <span class="web-device-label">Tablet</span>
+                </button>
+                <button class="web-device-button" type="button" data-device="mobile" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"></rect><path d="M10 5h4M11 18.5h2"></path></svg>
+                  <span class="web-device-label">Mobile</span>
+                </button>
+              </div>
+              <div class="web-showcase-browser">
+                <div class="web-showcase-browser-bar" aria-hidden="true">
+                  <span class="web-showcase-browser-dots"><i></i><i></i><i></i></span>
+                  <span class="web-showcase-address"><span class="web-showcase-lock">&#128274;</span><span id="web-showcase-url">www.bosnagrill.com</span></span>
+                  <span class="web-showcase-browser-actions">&#8593; &nbsp; +</span>
+                </div>
+                <div class="web-showcase-viewport">
+                  <div class="web-device-frame" id="web-showcase-frame" data-device="desktop">
+                    <div class="web-device-screen" id="web-showcase-screen">
+                      <div class="web-device-content">
+                        <iframe class="web-live-iframe" id="web-showcase-iframe" src="https://www.bosnagrill.com/" title="Bosna Grill live website preview" loading="lazy" scrolling="auto" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                      </div>
+                    </div>
+                    <div class="web-device-status" aria-hidden="true">
+                      <span class="web-device-time">9:41</span>
+                      <span class="web-device-status-icons">
+                        <svg viewBox="0 0 20 16"><path d="M1 14h2V9H1zm4 0h2V6H5zm4 0h2V3H9zm4 0h2V1h-2zm4 0h2V0h-2z"></path></svg>
+                        <svg viewBox="0 0 20 16"><path d="M1 5.2 2.7 7a10.3 10.3 0 0 1 14.6 0L19 5.2a12.7 12.7 0 0 0-18 0Zm3.2 3.2 1.7 1.7a5.8 5.8 0 0 1 8.2 0l1.7-1.7a8.2 8.2 0 0 0-11.6 0ZM8 12l2 2 2-2a2.8 2.8 0 0 0-4 0Z"></path></svg>
+                        <svg viewBox="0 0 24 16"><path d="M2 2h17a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 2v8h15V4Zm18 2h2v4h-2z"></path><path class="web-device-battery-charge" d="m11 1-4 7h3l-1 6 5-8h-3l1-5z"></path></svg>
+                      </span>
+                    </div>
+                    <span class="web-device-island" aria-hidden="true"><span class="web-device-island-camera"></span></span>
+                    <img class="web-device-iphone-overlay" src="iphone-device-frame.svg" alt="" aria-hidden="true">
+                  </div>
+                </div>
+              </div>
+              <a class="web-open-site" id="web-showcase-open" href="https://www.bosnagrill.com/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z"></path><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"></path></svg>
+                <span class="web-open-site-label">Open Full Website</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="web-demo-info-fix" style="margin-top: 1rem; margin-bottom: 1.5rem;">
             <h3 id="bosna-grill-web-title" style="font-size: 1.5rem !important; font-weight: 700 !important; color: var(--text) !important; margin-bottom: 1rem !important; line-height: 1.6 !important; text-align: center !important;">Bosna Grill Website</h3>
             <p id="bosna-grill-web-desc" style="color: #9ca3af !important; font-family: 'Cairo', 'Outfit', sans-serif; font-size: 1.05rem !important; line-height: 1.9 !important; max-width: 800px !important; margin: 0 auto !important; text-align: center !important;">A modern restaurant website designed to showcase the Bosna Grill menu, delivery options, and dining experience.</p>
           </div>

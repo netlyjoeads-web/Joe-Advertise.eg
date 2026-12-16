@@ -711,77 +711,248 @@ setTimeout(() => {
    7. Sliders, Lightbox & Portfolio Filters
    ========================================================= */
 document.addEventListener("DOMContentLoaded", function() {
-  const sliderContainers = document.querySelectorAll('.web-demo-card');
-
-  sliderContainers.forEach(container => {
-    const track = container.querySelector('.web-slider-track');
-    const btnNext = container.querySelector('.slide-next');
-    const btnPrev = container.querySelector('.slide-prev');
-
-    if (track) {
-      const images = track.querySelectorAll('img');
-      const imageWrapper = container.querySelector('.web-img-wrapper-fix');
-      const imgCount = images.length;
-      let currentIndex = 0;
-      let autoSlideInterval;
-
-      function updateImageWrapperRatio() {
-        const image = images[currentIndex];
-        if (imageWrapper && image && image.naturalWidth && image.naturalHeight) {
-          imageWrapper.style.setProperty('aspect-ratio', `${image.naturalWidth} / ${image.naturalHeight}`, 'important');
-        }
+  const deviceLabels = {
+    mobile: { ar: 'موبايل', en: 'Mobile' },
+    tablet: { ar: 'تابلت', en: 'Tablet' },
+    desktop: { ar: 'كمبيوتر', en: 'Desktop' }
+  };
+  const showcaseProjects = [
+    {
+      id: 'bosna',
+      name: 'Bosna Grill',
+      url: 'https://www.bosnagrill.com/',
+      domain: 'www.bosnagrill.com',
+      type: { ar: 'موقع مطعم', en: 'Restaurant website' },
+      description: {
+        ar: 'تجربة رقمية متكاملة للمطعم، تعرض القائمة وتسهّل الطلب وتقرّب Bosna Grill من عملائها.',
+        en: 'A complete restaurant digital experience designed to showcase the menu, simplify ordering, and connect with customers.'
+      },
+      features: {
+        ar: ['الطلب أونلاين', '٣ فروع', 'لوحة تحكم'],
+        en: ['Online Ordering', '3 Branches', 'Admin Dashboard']
       }
-
-      function goToNextSlide() {
-        currentIndex = (currentIndex + 1) % imgCount; 
-        track.style.transform = `translateX(-${currentIndex * 100}%)`;
-        updateImageWrapperRatio();
+    },
+    {
+      id: 'partytime',
+      name: 'PartyTime',
+      url: 'https://www.partytime-eg.com/',
+      domain: 'www.partytime-eg.com',
+      type: { ar: 'موقع أعمال', en: 'Business website' },
+      description: {
+        ar: 'موقع عصري ومتجاوب يعرّف بخدمات PartyTime ويجعل استكشافها سهلًا وجذابًا.',
+        en: 'A modern, responsive website that showcases PartyTime and makes exploring its services simple and engaging.'
+      },
+      features: {
+        ar: ['تصميم متجاوب', 'عرض الخدمات', 'تجربة تفاعلية'],
+        en: ['Responsive Design', 'Service Showcase', 'Interactive Experience']
       }
-
-      function goToPrevSlide() {
-        currentIndex = (currentIndex - 1 + imgCount) % imgCount; 
-        track.style.transform = `translateX(-${currentIndex * 100}%)`;
-        updateImageWrapperRatio();
+    },
+    {
+      id: 'openmart',
+      name: 'OpenMart',
+      url: 'https://www.openmartegypt.com/',
+      domain: 'www.openmartegypt.com',
+      type: { ar: 'متجر إلكتروني', en: 'E-commerce' },
+      description: {
+        ar: 'متجر إلكتروني ثنائي اللغة يسهّل تصفح المنتجات وإتمام الطلبات.',
+        en: 'A bilingual online store designed to make browsing products and placing orders simple and engaging.'
+      },
+      features: {
+        ar: ['متجر ثنائي اللغة', 'تصفح المنتجات', 'طلبات أونلاين'],
+        en: ['Bilingual Store', 'Product Browsing', 'Online Orders']
       }
-
-      images.forEach(image => image.addEventListener('load', updateImageWrapperRatio));
-      updateImageWrapperRatio();
-
-      function startAutoSlide() {
-        autoSlideInterval = setInterval(goToNextSlide, 4500);
+    },
+    {
+      id: 'savor',
+      name: 'Savor',
+      url: 'https://savoregy.vercel.app/',
+      domain: 'savoregy.vercel.app',
+      type: { ar: 'مقهى ومطعم', en: 'Cafe & restaurant' },
+      description: {
+        ar: 'نظام طلب رقمي مخصص يسهّل استعراض قائمة Savor وإتمام الطلب بتجربة سلسة.',
+        en: 'A custom digital ordering experience that makes exploring the Savor menu and placing an order effortless.'
+      },
+      features: {
+        ar: ['قائمة الطعام', 'الطلب أونلاين', 'تجربة سلسة'],
+        en: ['Digital Menu', 'Online Ordering', 'Seamless Experience']
       }
-
-      function resetAutoSlide() {
-        clearInterval(autoSlideInterval);
-        startAutoSlide();
+    },
+    {
+      id: 'nar-spice',
+      name: 'Nar & Spice',
+      url: 'https://fastfoodhtml.vercel.app/',
+      domain: 'fastfoodhtml.vercel.app',
+      type: { ar: 'موقع مطعم', en: 'Restaurant website' },
+      description: {
+        ar: 'موقع تفاعلي لمطعم نار وتوابل، يتيح استكشاف قائمة الطعام وطلب الوجبات.',
+        en: 'An interactive restaurant website for Nar & Spice, featuring its menu and online ordering.'
+      },
+      features: {
+        ar: ['قائمة تفاعلية', 'طلب أونلاين', 'تصميم متجاوب'],
+        en: ['Interactive Menu', 'Online Ordering', 'Responsive Design']
       }
-
-      if (btnNext && btnPrev) {
-        btnNext.addEventListener('click', (e) => {
-          e.preventDefault(); 
-          goToNextSlide();
-          resetAutoSlide(); 
-        });
-
-        btnPrev.addEventListener('click', (e) => {
-          e.preventDefault();
-          goToPrevSlide();
-          resetAutoSlide(); 
-        });
-
-        [btnNext, btnPrev].forEach(btn => {
-          btn.addEventListener('mouseenter', () => {
-            btn.style.background = 'var(--neon)';
-            btn.style.color = '#fff';
-          });
-          btn.addEventListener('mouseleave', () => {
-            btn.style.background = 'rgba(9,4,18,0.8)';
-            btn.style.color = 'var(--neon)';
-          });
-        });
+    },
+    {
+      id: 'photo-editor',
+      name: 'Photo Editor',
+      url: 'https://photoeditor-joeadvertise.vercel.app/',
+      domain: 'photoeditor-joeadvertise.vercel.app',
+      type: { ar: 'محرر صور أونلاين', en: 'Online photo editor' },
+      description: {
+        ar: 'محرر صور مباشر يتيح رفع الصور وتعديل الألوان والفلاتر والقص والتحويل ثم تنزيل النتيجة.',
+        en: 'A browser-based photo editor for uploading, filtering, cropping, transforming, and downloading images.'
+      },
+      features: {
+        ar: ['فلاتر وتعديلات', 'قص وتدوير', 'تنزيل بصيغ متعددة'],
+        en: ['Filters & Adjustments', 'Crop & Rotate', 'Multiple Export Formats']
       }
-      startAutoSlide();
     }
+  ];
+
+  function updateDeviceLabels() {
+    const language = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+    document.querySelectorAll('.web-device-toolbar').forEach(toolbar => {
+      toolbar.setAttribute('aria-label', language === 'ar' ? 'اختر جهاز المعاينة' : 'Preview device');
+    });
+    document.querySelectorAll('.web-device-button').forEach(button => {
+      const label = deviceLabels[button.dataset.device];
+      button.querySelector('.web-device-label').textContent = label[language];
+      button.setAttribute('aria-label', label[language]);
+    });
+
+    document.querySelectorAll('.web-open-site-label').forEach(label => {
+      label.textContent = language === 'ar' ? 'زيارة الموقع بالكامل' : 'Open Full Website';
+    });
+
+  }
+
+  const showcase = document.getElementById('web-showcase');
+  if (showcase) {
+    const projectButtons = showcase.querySelectorAll('.web-project-option');
+    const deviceButtons = showcase.querySelectorAll('.web-device-button');
+    const frame = document.getElementById('web-showcase-frame');
+    const previewScreen = document.getElementById('web-showcase-screen');
+    const previewFrame = document.getElementById('web-showcase-iframe');
+    const openLink = document.getElementById('web-showcase-open');
+    const count = document.getElementById('web-showcase-count');
+    const type = document.getElementById('web-showcase-type');
+    const title = document.getElementById('web-showcase-title');
+    const description = document.getElementById('web-showcase-description');
+    const url = document.getElementById('web-showcase-url');
+    const features = document.getElementById('web-showcase-features');
+    const previousLabel = { ar: 'المشروع السابق', en: 'Previous project' };
+    const nextLabel = { ar: 'المشروع التالي', en: 'Next project' };
+    let activeProject = 0;
+    const deviceViewports = {
+      desktop: { width: 1280, height: 720 },
+      tablet: { width: 768, height: 1024 },
+      mobile: { width: 390, height: 790 }
+    };
+
+    function fitDevicePreview() {
+      const viewport = deviceViewports[frame.dataset.device];
+      const screenWidth = previewScreen.clientWidth;
+      if (!screenWidth) return;
+
+      const scale = Math.min(1, screenWidth / viewport.width);
+      previewFrame.style.width = `${viewport.width}px`;
+      previewFrame.style.height = `${viewport.height}px`;
+      previewFrame.style.transform = `scale(${scale})`;
+      const frameStyle = getComputedStyle(frame);
+      const frameChrome = [
+        'paddingTop',
+        'paddingBottom',
+        'borderTopWidth',
+        'borderBottomWidth'
+      ].reduce((total, property) => total + parseFloat(frameStyle[property]), 0);
+      const previewHeight = viewport.height * scale;
+      const mobileStatusHeight = frame.dataset.device === 'mobile'
+        ? frame.clientWidth * 164 / 1283
+        : 0;
+      const mobileFrameHeight = frame.dataset.device === 'mobile'
+        ? (previewHeight + mobileStatusHeight) / (1 - 104 / 2660)
+        : previewHeight + frameChrome;
+      frame.style.height = `${Math.ceil(mobileFrameHeight)}px`;
+    }
+
+    function renderProject(index) {
+      activeProject = (index + showcaseProjects.length) % showcaseProjects.length;
+      const project = showcaseProjects[activeProject];
+      const language = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+      count.textContent = `${String(activeProject + 1).padStart(2, '0')} / ${String(showcaseProjects.length).padStart(2, '0')}`;
+      type.textContent = project.type[language];
+      title.textContent = project.name;
+      description.textContent = project.description[language];
+      url.textContent = project.domain;
+      frame.dataset.project = project.id;
+      if (previewFrame.getAttribute('src') !== project.url) {
+        previewFrame.setAttribute('src', project.url);
+      }
+      previewFrame.title = `${project.name} live website preview`;
+      features.replaceChildren(...project.features[language].map(feature => {
+        const chip = document.createElement('span');
+        chip.className = 'web-showcase-feature';
+        chip.textContent = feature;
+        return chip;
+      }));
+      features.setAttribute('aria-label', language === 'ar' ? 'مميزات المشروع' : 'Project features');
+      showcase.querySelector('.web-project-picker').setAttribute('aria-label', language === 'ar' ? 'اختر مشروعًا' : 'Choose a project');
+      showcase.querySelectorAll('.web-showcase-arrow').forEach(button => {
+        const isPrevious = button.dataset.step === '-1';
+        button.setAttribute('aria-label', (isPrevious ? previousLabel : nextLabel)[language]);
+      });
+
+      projectButtons.forEach((button, buttonIndex) => {
+        const isActive = buttonIndex === activeProject;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+        button.setAttribute('aria-label', language === 'ar' ? `معاينة موقع ${showcaseProjects[buttonIndex].name}` : `Preview ${showcaseProjects[buttonIndex].name} website`);
+      });
+
+      openLink.href = project.url;
+    }
+
+    projectButtons.forEach((button, index) => {
+      button.addEventListener('click', () => renderProject(index));
+    });
+    showcase.querySelectorAll('.web-showcase-arrow').forEach(button => {
+      button.addEventListener('click', () => renderProject(activeProject + Number(button.dataset.step)));
+    });
+    deviceButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        frame.dataset.device = button.dataset.device;
+        previewFrame.setAttribute('scrolling', 'auto');
+        fitDevicePreview();
+        deviceButtons.forEach(deviceButton => {
+          const isActive = deviceButton === button;
+          deviceButton.classList.toggle('is-active', isActive);
+          deviceButton.setAttribute('aria-pressed', String(isActive));
+        });
+      });
+    });
+
+    renderProject(activeProject);
+    window.setInterval(() => renderProject(activeProject + 1), 5000);
+    fitDevicePreview();
+    window.addEventListener('resize', fitDevicePreview);
+    let lastPreviewScreenWidth = 0;
+    const previewScreenObserver = new ResizeObserver(() => {
+      const screenWidth = previewScreen.clientWidth;
+      if (screenWidth === lastPreviewScreenWidth) return;
+      lastPreviewScreenWidth = screenWidth;
+      fitDevicePreview();
+    });
+    previewScreenObserver.observe(previewScreen);
+    new MutationObserver(() => renderProject(activeProject)).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang']
+    });
+  }
+
+  updateDeviceLabels();
+  new MutationObserver(updateDeviceLabels).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['lang']
   });
 
   const socialImages = document.querySelectorAll('.social-img');
