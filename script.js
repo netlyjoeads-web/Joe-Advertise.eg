@@ -270,19 +270,19 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
     });
 
     const bosnaGrillWebTitle = document.getElementById('bosna-grill-web-title');
-    if(bosnaGrillWebTitle) bosnaGrillWebTitle.textContent = 'موقع Bosna Grill';
+    if(bosnaGrillWebTitle) bosnaGrillWebTitle.textContent = 'موقع بوسنا جريل';
 
     const bosnaGrillWebDesc = document.getElementById('bosna-grill-web-desc');
     if(bosnaGrillWebDesc) bosnaGrillWebDesc.textContent = 'موقع مطعم عصري لعرض قائمة Bosna Grill وخيارات الطلب وتجربة تناول الطعام.';
 
     const openmartWebTitle = document.getElementById('openmart-web-title');
-    if(openmartWebTitle) openmartWebTitle.textContent = 'متجر Openmart الإلكتروني';
+    if(openmartWebTitle) openmartWebTitle.textContent = 'متجر أوبن مارت الإلكتروني';
 
     const openmartWebDesc = document.getElementById('openmart-web-desc');
     if(openmartWebDesc) openmartWebDesc.textContent = 'متجر إلكتروني ثنائي اللغة يسهّل تصفح المنتجات وإتمام الطلبات.';
 
     const partytimeWebTitle = document.getElementById('partytime-web-title');
-    if(partytimeWebTitle) partytimeWebTitle.textContent = 'موقع Partytime';
+    if(partytimeWebTitle) partytimeWebTitle.textContent = 'موقع بارتي تايم';
 
     const partytimeWebDesc = document.getElementById('partytime-web-desc');
     if(partytimeWebDesc) partytimeWebDesc.textContent = 'تجربة موقع عصرية ومتجاوبة لعرض Partytime وخدماتها بطريقة واضحة وجذابة.';
@@ -304,6 +304,8 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
 
     const webInfoTitle = document.getElementById('web-info-title');
     if(webInfoTitle) webInfoTitle.textContent = 'نموذج تجريبي لموقع إلكتروني ';
+    const webProjectsTitle = document.getElementById('web-projects-title-text');
+    if(webProjectsTitle) webProjectsTitle.textContent = 'أحدث مشاريعنا';
 
     const filterAll = document.querySelector('.filter-btn[data-filter="all"]');
     if (filterAll) filterAll.textContent = 'الكل';
@@ -544,7 +546,9 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
     if(webDevLabelEn) webDevLabelEn.textContent = 'LIVE DEMO PREVIEW';
     
     const webInfoTitleEn = document.getElementById('web-info-title');
-    if(webInfoTitleEn) webInfoTitleEn.textContent = 'Interactive Website Preview (Fast Food Restaurant)';
+    if(webInfoTitleEn) webInfoTitleEn.textContent = 'Interactive Website Preview';
+    const webProjectsTitleEn = document.getElementById('web-projects-title-text');
+    if(webProjectsTitleEn) webProjectsTitleEn.textContent = 'Our Latest Projects';
     
     const webInfoDescEn = document.getElementById('web-info-desc');
     if(webInfoDescEn) webInfoDescEn.textContent = 'Developing an engaging and interactive user interface for a fast-food restaurant, built with modern web technologies to ensure seamless navigation and full responsiveness across all devices.';
@@ -1425,11 +1429,7 @@ if (botFace) {
 }
 
 if ('IntersectionObserver' in window) {
-  const revealTargets = document.querySelectorAll(
-    '#web-dev-section .web-dev-heading-row, #web-dev-section .web-value-card, ' +
-    '#web-dev-section .web-showcase-card, #web-dev-section .web-project-category, ' +
-    '#web-dev-section .web-demo-info-fix, #web-dev-section .web-demo-card'
-  );
+  const revealTargets = document.querySelectorAll('#web-dev-section .web-value-card');
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -1441,7 +1441,7 @@ if ('IntersectionObserver' in window) {
 
   revealTargets.forEach((element, index) => {
     element.classList.add('web-reveal-ready');
-    element.style.transitionDelay = `${(index % 5) * 75}ms`;
+    element.style.setProperty('--reveal-delay', `${(index % 4) * 75}ms`);
     revealObserver.observe(element);
   });
 }
