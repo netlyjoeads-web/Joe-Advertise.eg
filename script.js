@@ -180,6 +180,19 @@ function toggleLang() {
   isArabic = checkbox.checked;
   localStorage.setItem('joe_lang', isArabic ? 'ar' : 'en');
 
+  const footer = document.querySelector('.site-footer');
+  if (footer) {
+    footer.setAttribute('dir', isArabic ? 'rtl' : 'ltr');
+    footer.querySelectorAll('[data-en][data-ar]').forEach(element => {
+      const translation = isArabic ? element.dataset.ar : element.dataset.en;
+      if (element.dataset.i18nAttribute) {
+        element.setAttribute(element.dataset.i18nAttribute, translation);
+      } else {
+        element.textContent = translation;
+      }
+    });
+  }
+
   const serviceCards = document.querySelectorAll('.service-card');
   const callbackInput = document.getElementById('callbackPhoneInput');
   const exitInput = document.getElementById('exitPhoneInput');
@@ -1726,6 +1739,14 @@ document.addEventListener('click', (e) => {
     });
   }
 })();
+const siteFooter = document.querySelector('.site-footer');
+if (siteFooter && 'IntersectionObserver' in window) {
+  const siteFooterObserver = new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle('site-footer-visible', entry.isIntersecting);
+  });
+  siteFooterObserver.observe(siteFooter);
+}
+
 if ('IntersectionObserver' in window) {
   const revealTargets = document.querySelectorAll('#web-dev-section .web-value-card');
   const revealObserver = new IntersectionObserver((entries, observer) => {
