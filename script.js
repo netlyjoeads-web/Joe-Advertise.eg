@@ -671,7 +671,7 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
     if (socialMediaTitleEn) socialMediaTitleEn.textContent = 'Social Media Designs';
 
     const clientsTitleEn = document.getElementById('clients-title');
-    if(clientsTitleEn) clientsTitleEn.textContent = 'OUR Clients';
+    if(clientsTitleEn) clientsTitleEn.textContent = 'Our Clients';
     
     const emptyMsg = document.getElementById('reviewsEmptyMsg');
     if (emptyMsg) emptyMsg.textContent = 'No reviews yet — be the first to share yours';
