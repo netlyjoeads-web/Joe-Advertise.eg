@@ -350,13 +350,16 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
 
     const skillsLabel = document.querySelector('#skills .section-label');
     if(skillsLabel) {
-        skillsLabel.textContent = 'أرقامنا';
-        document.querySelector('#skills .section-title').textContent = '  \nحيث تتحول الرؤية إلى نتائج';
+        skillsLabel.childNodes.forEach(node => {
+          if (node.nodeType === Node.TEXT_NODE) node.textContent = ' أثرنا';
+        });
+        document.querySelector('#skills .section-title').textContent = 'تأثيرنا';
+        const impactSubtitle = document.querySelector('.impact-subtitle');
+        if (impactSubtitle) impactSubtitle.textContent = 'نبنيه بثقة، ونقيسه بالنتائج';
         const metricCards = document.querySelectorAll('#skills .skill-card');
-        if(metricCards.length >= 3) {
-            metricCards[0].querySelector('.skill-desc').textContent = 'عميل وثق بنا';
-            metricCards[1].querySelector('.skill-desc').textContent = 'مشروعاً متكاملاً';
-            metricCards[2].querySelector('.skill-desc').textContent = 'سنوات خبرة';
+        if(metricCards.length >= 2) {
+            metricCards[0].querySelector('.skill-desc').textContent = 'علامة تثق بجو أدفرتيز';
+            metricCards[1].querySelector('.skill-desc').textContent = 'مشروعاً ناجحاً';
         }
     }
     
@@ -412,11 +415,13 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
     backBtns.forEach(btn => btn.textContent = '← العودة للرئيسية');
 
     const reviewsPageTitle = document.getElementById('reviews-page-title');
-    if (reviewsPageTitle) reviewsPageTitle.textContent = 'آراء عملاؤنا';
+    if (reviewsPageTitle) reviewsPageTitle.textContent = 'آراء العملاء';
     const clientReviewsTitle = document.getElementById('client-reviews-title');
     if (clientReviewsTitle) clientReviewsTitle.textContent = 'ماذا يقول عملاؤنا';
     const reviewsPageDesc = document.getElementById('reviews-page-desc');
-    if (reviewsPageDesc) reviewsPageDesc.textContent = 'ماذا يقول شركاء نـجـاحـنـا عن العمل معنا';
+    if (reviewsPageDesc) reviewsPageDesc.textContent = 'تجارب حقيقية من علامات نساعدها على النمو';
+    const feedbackSubtitle = document.querySelector('.client-feedback-subtitle');
+    if (feedbackSubtitle) feedbackSubtitle.textContent = 'تجارب حقيقية من علامات نساعدها على النمو';
     const reviewFormTitle = document.getElementById('reviewFormTitle');
     if (reviewFormTitle) reviewFormTitle.textContent = 'شاركنا رأيك';
     const reviewNameLabel = document.getElementById('reviewNameLabel');
@@ -582,14 +587,17 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
 
     const skillsLabelEn = document.querySelector('#skills .section-label');
     if(skillsLabelEn) {
-        skillsLabelEn.textContent = 'AGENCY METRICS';
+        skillsLabelEn.childNodes.forEach(node => {
+          if (node.nodeType === Node.TEXT_NODE) node.textContent = ' AGENCY IMPACT';
+        });
         const skillsTitle = document.querySelector('#skills .section-title');
-        if (skillsTitle) skillsTitle.textContent = 'OUR IMPACT';
+        if (skillsTitle) skillsTitle.textContent = 'Our Impact';
+        const impactSubtitleEn = document.querySelector('.impact-subtitle');
+        if (impactSubtitleEn) impactSubtitleEn.textContent = 'Built on trust. Measured by results.';
         const metricCardsEn = document.querySelectorAll('#skills .skill-card');
-        if(metricCardsEn.length >= 3) {
-            metricCardsEn[0].querySelector('.skill-desc').textContent = 'Businesses Trusted Joe Advertise';
+        if(metricCardsEn.length >= 2) {
+            metricCardsEn[0].querySelector('.skill-desc').textContent = 'Businesses Trust Joe Advertise';
             metricCardsEn[1].querySelector('.skill-desc').textContent = 'Successful Projects';
-            metricCardsEn[2].querySelector('.skill-desc').textContent = 'YEARS OF EXPERIENCE';
         }
     }
     
@@ -639,11 +647,13 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
     backBtnsEn.forEach(btn => btn.textContent = '← Back to Home');
     
     const reviewsPageTitleEn = document.getElementById('reviews-page-title');
-    if (reviewsPageTitleEn) reviewsPageTitleEn.textContent = 'Client Reviews';
+    if (reviewsPageTitleEn) reviewsPageTitleEn.textContent = 'Client Feedback';
     const clientReviewsTitleEn = document.getElementById('client-reviews-title');
-    if (clientReviewsTitleEn) clientReviewsTitleEn.textContent = 'What Our Clients Say';
+    if (clientReviewsTitleEn) clientReviewsTitleEn.textContent = 'What Clients Say';
     const reviewsPageDescEn = document.getElementById('reviews-page-desc');
-    if (reviewsPageDescEn) reviewsPageDescEn.textContent = 'What our partners say about our work';
+    if (reviewsPageDescEn) reviewsPageDescEn.textContent = 'Real feedback from brands we help grow.';
+    const feedbackSubtitleEn = document.querySelector('.client-feedback-subtitle');
+    if (feedbackSubtitleEn) feedbackSubtitleEn.textContent = 'Real feedback from brands we help grow.';
     const reviewFormTitleEn = document.getElementById('reviewFormTitle');
     if (reviewFormTitleEn) reviewFormTitleEn.textContent = 'Share your experience';
     const reviewNameLabelEn = document.getElementById('reviewNameLabel');

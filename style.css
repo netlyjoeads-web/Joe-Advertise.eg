@@ -726,6 +726,104 @@ section { padding: 8rem 4rem; }
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem; 
 }
+.impact-grid {
+  grid-template-columns: repeat(2, minmax(0, 360px));
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 0 auto;
+}
+#skills .section-inner {
+  text-align: center;
+}
+#skills .section-label {
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+#skills .section-label::before {
+  display: none;
+}
+.impact-label svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#skills .section-title {
+  margin: 0 auto 0.75rem;
+  text-align: center;
+}
+.impact-subtitle {
+  margin: 0 auto 2.25rem;
+  color: var(--muted);
+  font-family: 'Outfit', 'Cairo', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  text-align: center;
+}
+.impact-card {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: default;
+  padding: 2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.impact-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.85rem;
+  border: 1px solid rgba(217, 70, 239, 0.35);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neon);
+  background: rgba(124, 58, 237, 0.08);
+  box-shadow: 0 0 24px rgba(124, 58, 237, 0.12);
+}
+.impact-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.impact-card .counter-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--neon);
+  text-shadow: 0 0 25px rgba(217, 70, 239, 0.55);
+  margin-bottom: 0.75rem;
+  direction: ltr;
+  display: block;
+}
+.impact-card:nth-child(2) .counter-num {
+  color: var(--accent2);
+  text-shadow: 0 0 25px rgba(124, 58, 237, 0.65);
+}
+.impact-card .skill-desc {
+  max-width: 240px;
+  margin: 0;
+  font-family: 'Outfit', 'Cairo', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.4px;
+  color: var(--text);
+  direction: ltr;
+  text-align: center;
+}
 .skill-card { background: rgba(18, 8, 36, 0.5); border: 1px solid rgba(124, 58, 237, 0.15); border-radius: 12px; padding: 2.5rem; transition: all 0.3s; cursor: none; }
 .counter-num {
   font-variant-numeric: tabular-nums !important;
@@ -904,6 +1002,9 @@ section { padding: 8rem 4rem; }
   .skills-grid {
     grid-template-columns: repeat(3, 1fr) !important; 
     gap: 1rem !important; 
+  }
+  #skills .impact-grid {
+    grid-template-columns: repeat(2, minmax(0, 360px)) !important;
   }
   .skill-card {
     padding: 1rem !important;
@@ -1084,6 +1185,44 @@ section { padding: 8rem 4rem; }
    ========================================================= */
 #client-reviews-preview {
   padding-top: 3rem;
+}
+
+#client-reviews-preview .section-inner {
+  text-align: center;
+}
+
+#client-reviews-preview .section-label {
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+#client-reviews-preview .section-label::before {
+  display: none;
+}
+
+.client-feedback-label svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#client-reviews-preview .section-title {
+  margin: 0 auto 0.75rem;
+  text-align: center;
+}
+
+.client-feedback-subtitle {
+  max-width: 520px;
+  margin: 0 auto 2.25rem;
+  color: var(--muted);
+  font-family: 'Outfit', 'Cairo', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  text-align: center;
 }
 
 .iphone-reviews-wrapper {
@@ -1547,6 +1686,35 @@ body.light-mode .iphone-home-indicator {
 }
 
 @media (max-width: 650px) {
+  .impact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.65rem !important;
+  }
+  .impact-card {
+    min-height: 178px;
+    padding: 1.25rem 0.65rem !important;
+  }
+  .impact-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0.65rem;
+  }
+  .impact-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+  .impact-card .counter-num {
+    font-size: 2.5rem !important;
+  }
+  .impact-card .skill-desc {
+    max-width: 150px;
+    font-size: 0.78rem !important;
+    line-height: 1.45;
+  }
+  .impact-subtitle {
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+  }
   .iphone-reviews-wrapper {
     padding: 0.5rem 2.3rem;
   }
