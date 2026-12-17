@@ -636,17 +636,6 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; padding: 1.5rem 
   color: var(--neon);
   text-shadow: 0 0 12px var(--neon);
 }
-.nav-links a.active-nav:not(.nav-cta)::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.45rem;
-  height: 2px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, var(--accent1), var(--neon));
-  box-shadow: 0 0 10px var(--neon);
-}
 .nav-links li { position: relative; }
 .nav-links a.nav-cta.active-nav {
   background: var(--accent1);
@@ -2803,6 +2792,128 @@ body.light-mode .exit-popup-box input[type="tel"] {
     font-size: 0.65rem !important;
   }
 }
+
+/* Refined floating navigation bar */
+nav {
+  top: 0;
+  left: 50%;
+  right: auto;
+  width: min(1280px, calc(100% - 56px));
+  box-sizing: border-box;
+  padding: 0.45rem 1.4rem 0.45rem 1.8rem;
+  border: 1px solid rgba(173, 91, 255, 0.42);
+  border-radius: 0 0 18px 18px;
+  background:
+    linear-gradient(110deg, rgba(33, 12, 54, 0.94), rgba(11, 5, 23, 0.96) 52%, rgba(23, 8, 39, 0.94));
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.32),
+    0 0 24px rgba(124, 58, 237, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transform: translateX(-50%);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.animated-logo {
+  height: 54px;
+}
+
+.nav-right {
+  gap: clamp(1rem, 2vw, 1.75rem) !important;
+}
+
+.nav-links {
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links a {
+  font-size: 0.86rem;
+  letter-spacing: 0.055em;
+  white-space: nowrap;
+}
+
+.nav-links a:not(.nav-cta) {
+  position: relative;
+  padding: 0.45rem 0;
+}
+
+.nav-cta {
+  padding: 0.62rem 1.35rem;
+  border-color: rgba(190, 119, 255, 0.68);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.24), rgba(217, 70, 239, 0.12));
+}
+
+body.light-mode nav {
+  border-color: rgba(124, 58, 237, 0.24);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 36px rgba(47, 8, 84, 0.12), 0 0 20px rgba(124, 58, 237, 0.08);
+}
+
+@media (max-width: 1000px) {
+  nav {
+    top: 0 !important;
+    left: 14px !important;
+    right: 14px !important;
+    width: auto !important;
+    padding: 0.45rem 0.8rem !important;
+    border-radius: 0 0 16px 16px !important;
+    transform: none !important;
+  }
+
+  .animated-logo {
+    height: 40px !important;
+  }
+
+  .nav-right {
+    gap: 0.55rem !important;
+  }
+
+  .nav-links {
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid rgba(173, 91, 255, 0.35);
+    border-radius: 14px;
+    background: rgba(15, 7, 27, 0.98);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    gap: 0.75rem !important;
+    padding: 0.75rem 0 1rem !important;
+  }
+
+  .nav-links a {
+    line-height: 1.2;
+  }
+
+  .nav-cta {
+    padding: 0.5rem 1.25rem;
+  }
+
+  body.light-mode .nav-links {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border-color: rgba(124, 58, 237, 0.2);
+  }
+}
+
+@media (max-width: 360px) {
+  nav {
+    left: 8px !important;
+    right: 8px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-logo {
+    animation: none;
+  }
+}
 /* =========================================================
    New Hero Section Styling
    ========================================================= */
@@ -4256,12 +4367,17 @@ html[dir="rtl"] .hero .hero-pill {
     }
 
     .web-project-row .web-device-frame[data-device="mobile"] {
-      width: min(100%, 360px);
+      width: min(100%, 270px);
       border-radius: 44px;
     }
 
     .web-project-row .web-device-frame[data-device="mobile"] .web-device-screen {
       border-radius: 30px;
+    }
+
+    .web-project-row .web-device-frame[data-device="mobile"] .web-device-content {
+      height: auto;
+      max-height: none;
     }
 
     body.web-preview-active .callback-float,
@@ -4421,25 +4537,34 @@ html[dir="rtl"] .hero .hero-desc {
   pointer-events: none;
 }
 
-/* زر الخروج من وضع التصفح للعودة للسكرول */
 .web-iframe-lock-btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 6;
   display: none;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  width: 28px;
+  height: 28px;
+  padding: 0;
   background: rgba(9, 4, 18, 0.85);
   color: #fff;
   border: 1px solid rgba(168, 85, 247, 0.6);
-  font-family: 'Cairo', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
+  border-radius: 50%;
+  font: 700 1rem 'Cairo', sans-serif;
+  line-height: 1;
   cursor: pointer;
 }
 
-/* في الوضع المقفول (الافتراضي على الموبايل) */
+.web-showcase-browser.is-browsing .web-iframe-lock-btn {
+  display: inline-flex;
+}
+
+/* Keep the exit control in the browser chrome, outside the website viewport. */
+.web-showcase-browser-actions.web-iframe-lock-btn {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* In the locked state, taps scroll the page instead of interacting with the iframe. */
 .web-device-content.is-locked .web-live-iframe {
   pointer-events: none;
 }
@@ -4449,13 +4574,6 @@ html[dir="rtl"] .hero .hero-desc {
   display: none;
 }
 
-.web-device-content:not(.is-locked) .web-iframe-lock-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-/* على الديسكتوب يفضل التصفح شغال مباشرة بدون طبقة */
 @media (min-width: 701px) {
   .web-iframe-overlay,
   .web-iframe-lock-btn {
@@ -4466,12 +4584,6 @@ html[dir="rtl"] .hero .hero-desc {
   }
 }
 
-/* تقليل ارتفاع إطار الموبايل شوية لراحة السكرول */
-@media (max-width: 700px) {
-  .web-device-frame[data-device="mobile"] .web-device-content {
-    max-height: 62vh;
-  }
-}
 /* توسيط الكارت نفسه وإلغاء الفراغ اللي على اليمين */
 .web-project-row {
   display: flex !important;

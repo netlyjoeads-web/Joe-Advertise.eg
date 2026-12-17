@@ -317,13 +317,9 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
     if(webVisitBtn) webVisitBtn.textContent = 'تصفح الموقع الحي';
 
     const navLinks = document.querySelectorAll('.nav-links li a');
-    if (navLinks.length >= 5) {
-      navLinks[0].textContent = 'الرئيسية';
-      navLinks[1].textContent = 'الأعمال';
-      navLinks[2].textContent = 'الخدمات';
-      navLinks[3].textContent = 'آراء العملاء';
-      navLinks[4].textContent = 'تواصل معنا';
-    }
+    ['الرئيسية', 'الخدمات', 'آراء العملاء', 'تواصل معنا'].forEach((label, index) => {
+      if (navLinks[index]) navLinks[index].textContent = label;
+    });
     
     const heroDesc = document.querySelector('.hero-desc');
     if (heroDesc) heroDesc.textContent = 'نجمع بين الإبداع والتكنولوجيا لمساعدة الشركات على التميز. من التصميم الجرافيكي المؤثر والهويات البصرية إلى المواقع المخصصة والإعلانات المدعومة بالذكاء الاصطناعي، نحوّل الأفكار إلى تجارب رقمية هادفة.';
@@ -555,13 +551,9 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
     if(webVisitBtnEn) webVisitBtnEn.textContent = 'Explore Live Demo';
 
     const navLinks = document.querySelectorAll('.nav-links li a');
-    if (navLinks.length >= 5) {
-      navLinks[0].textContent = 'Home';
-      navLinks[1].textContent = 'Portfolio';
-      navLinks[2].textContent = 'Services';
-      navLinks[3].textContent = 'Reviews';
-      navLinks[4].textContent = 'Contact Us';
-    }
+    ['Home', 'Services', 'Reviews', 'Contact Us'].forEach((label, index) => {
+      if (navLinks[index]) navLinks[index].textContent = label;
+    });
     
     const heroDesc = document.querySelector('.hero-desc');
     if (heroDesc) heroDesc.textContent = 'We bring creativity and technology together to help businesses stand out. From impactful graphic design and brand identities to custom websites and AI-powered advertising, we turn ideas into meaningful digital experiences.';
@@ -734,7 +726,7 @@ document.addEventListener("DOMContentLoaded", function() {
     desktop: { ar: 'كمبيوتر', en: 'Desktop' }
   };
   const selectedDevices = new Map();
-  const initialDevice = window.matchMedia('(max-width: 700px)').matches ? 'mobile' : 'desktop';
+  const initialDevice = 'desktop';
   const deviceViewports = {
     desktop: { width: 1280, height: 720 },
     tablet: { width: 1024, height: 768 },
@@ -892,6 +884,13 @@ const projectsStack = document.getElementById('web-projects-stack');
         const typeEl = row.querySelector('.web-showcase-type');
         if (typeEl) typeEl.textContent = project.type[language];
 
+        const exitBrowseButton = row.querySelector('.web-iframe-lock-btn');
+        if (exitBrowseButton) {
+          const label = language === 'ar' ? 'إغلاق التصفح' : 'Exit browse';
+          exitBrowseButton.setAttribute('aria-label', label);
+          exitBrowseButton.setAttribute('title', label);
+        }
+
        const openBtn = row.querySelector('.web-open-site');
 if (openBtn) openBtn.textContent = language === 'ar' ? 'زيارة الموقع بالكامل ↗' : 'Open Full Website ↗';
         const descEl = row.querySelector('.web-project-desc');
@@ -943,7 +942,7 @@ if (openBtn) openBtn.textContent = language === 'ar' ? 'زيارة الموقع 
             <div class="web-showcase-browser-bar">
               <div class="web-showcase-browser-dots"><i></i><i></i><i></i></div>
               <div class="web-showcase-address"><span class="web-showcase-lock">🔒</span><span>${project.domain}</span></div>
-              <div class="web-showcase-browser-actions">↗</div>
+              <button type="button" class="web-showcase-browser-actions web-iframe-lock-btn" aria-label="${language === 'ar' ? 'إغلاق التصفح' : 'Exit browse'}" title="${language === 'ar' ? 'إغلاق التصفح' : 'Exit browse'}">×</button>
             </div>
             <div class="web-showcase-viewport">
               <div class="web-device-frame" data-device="desktop">
@@ -966,9 +965,6 @@ if (openBtn) openBtn.textContent = language === 'ar' ? 'زيارة الموقع 
                       <span class="web-iframe-overlay-pill">
                         ${language === 'ar' ? '👆 اضغط لتصفح الموقع' : '👆 Tap to browse'}
                       </span>
-                    </button>
-                    <button type="button" class="web-iframe-lock-btn">
-                      ${language === 'ar' ? '✕ إغلاق التصفح' : '✕ Exit browse'}
                     </button>
                   </div>
                 </div>
@@ -1010,12 +1006,14 @@ if (openBtn) openBtn.textContent = language === 'ar' ? 'زيارة الموقع 
 if (overlayBtn && content) {
   overlayBtn.addEventListener('click', () => {
     content.classList.remove('is-locked');
+    row.querySelector('.web-showcase-browser').classList.add('is-browsing');
   });
 }
 
 if (lockBtn && content) {
   lockBtn.addEventListener('click', () => {
     content.classList.add('is-locked');
+    row.querySelector('.web-showcase-browser').classList.remove('is-browsing');
   });
 }
         previewResizeObserver.observe(content);
