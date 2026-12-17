@@ -117,6 +117,32 @@
   <div class="bg-stardust"></div>
   <div class="bg-noise"></div>
   <div class="bg-spotlight" id="bgSpotlight"></div>
+
+  <div class="bg-waves">
+    <svg class="wave-svg wave-left" viewBox="0 0 1200 800" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="purpleGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#c084fc" stop-opacity="0.45"/>
+          <stop offset="50%" stop-color="#9333ea" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#3b0764" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M-100,650 C150,480 280,750 520,580 C760,410 920,680 1250,420 L1250,900 L-100,900 Z" fill="url(#purpleGrad1)"/>
+      <path d="M-100,650 C150,480 280,750 520,580 C760,410 920,680 1250,420" fill="none" stroke="rgba(216, 180, 254, 0.35)" stroke-width="2"/>
+    </svg>
+
+    <svg class="wave-svg wave-right" viewBox="0 0 1200 800" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="purpleGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#d8b4fe" stop-opacity="0.4"/>
+          <stop offset="50%" stop-color="#7e22ce" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#1e0a3c" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M1300,120 C1050,350 880,150 620,380 C360,610 180,450 -100,720 L1300,900 Z" fill="url(#purpleGrad2)"/>
+      <path d="M1300,120 C1050,350 880,150 620,380 C360,610 180,450 -100,720" fill="none" stroke="rgba(192, 132, 252, 0.3)" stroke-width="1.5"/>
+    </svg>
+  </div>
 </div>
 
 <div class="content">
@@ -431,6 +457,7 @@
     </a>
   </div>
 </div>
+      </div>
     </section>
 
     <div style="text-align: center; margin-top: 4rem;">

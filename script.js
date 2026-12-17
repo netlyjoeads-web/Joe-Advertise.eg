@@ -929,7 +929,8 @@ if (openBtn) openBtn.textContent = language === 'ar' ? 'زيارة الموقع 
             <div>
               <span class="web-showcase-type">${project.type[language]}</span>
               <h4 style="margin: 0.4rem 0 0; font-size: 1.8rem; color: var(--text);">${project.name}</h4>
-     
+              </div>
+          </div>
           <p class="web-project-desc" style="color: var(--muted); margin-bottom: 1rem; line-height: 1.7;">${project.description[language]}</p>
           <div class="web-project-features" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;">
             ${project.features[language].map(renderFeatureBadge).join('')}

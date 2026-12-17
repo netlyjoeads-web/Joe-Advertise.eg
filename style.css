@@ -25,11 +25,7 @@ html.light-mode, body.light-mode {
   font-display: swap;
 }
 
-/* إظهار اللوجو باللون الغامق */
-body.light-mode .animated-logo {
-  filter: brightness(0) invert(0) !important;
-  mix-blend-mode: normal;
-}
+
 
 /* إصلاح كلمة Advertise المفرغة */
 body.light-mode .hero-name .line2 {
@@ -39,6 +35,7 @@ body.light-mode .hero-name .line2 {
 
 body.light-mode .animated-logo {
   filter: brightness(0) saturate(100%) invert(10%) sepia(78%) saturate(3400%) hue-rotate(258deg) brightness(58%) contrast(108%) !important;
+  mix-blend-mode: normal;
 }
 
 
@@ -1079,22 +1076,26 @@ section { padding: 8rem 4rem; }
    6. Clients Logos Marquee & Branding Galleries
    ========================================================= */
 .clients-logos-section {
+  position: relative;
+  display: flex;
+  align-items: center;
   padding: 10px 0;
   background-color: transparent;
   overflow: hidden;
   white-space: nowrap;
+  border-top: 1px solid rgba(124, 58, 237, 0.1);
+  border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+  margin-bottom: 2rem;
+  direction: ltr !important;
 }
 
 .site-footer {
   position: relative;
   box-sizing: border-box;
-  width: calc(100% - 2rem);
-  max-width: 1200px;
-  margin: 4rem auto 1.5rem;
+  width: 100%;
+  margin: 4rem 0 0;
   padding: 3.5rem 2rem 1.25rem;
-  border: 1px solid rgba(124, 58, 237, 0.28);
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgba(18, 8, 36, 0.96), rgba(38, 13, 69, 0.94));
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(18, 8, 36, 0.96) 18%, rgba(38, 13, 69, 0.94) 82%, var(--bg) 100%);
   color: #f8f4ff;
 }
 
@@ -1221,8 +1222,7 @@ section { padding: 8rem 4rem; }
 }
 
 body.light-mode .site-footer {
-  border-color: rgba(47, 8, 84, 0.16);
-  background: linear-gradient(135deg, #f8f4ff, #eee5fb);
+  background: linear-gradient(180deg, var(--bg) 0%, #f8f4ff 18%, #eee5fb 82%, var(--bg) 100%);
   color: var(--text);
 }
 
@@ -1262,7 +1262,7 @@ body.light-mode .footer-bottom {
 
 @media (max-width: 700px) {
   .site-footer {
-    margin: 2rem auto 1rem;
+    margin: 2rem 0 0;
     padding: 2.75rem 1.25rem 1rem;
   }
 
@@ -1289,13 +1289,6 @@ body.light-mode .footer-bottom {
   .footer-social {
     grid-column: auto;
   }
-  display: flex;
-  align-items: center;
-  position: relative;
-  border-top: 1px solid rgba(124, 58, 237, 0.1);
-  border-bottom: 1px solid rgba(124, 58, 237, 0.1);
-  margin-bottom: 2rem;
-  direction: ltr !important;
 }
 
 .clients-logos-section::before,
@@ -2487,7 +2480,7 @@ html[lang="ar"] .web-value-line {
   }
 }
 .web-demo-container {
-  max-width: 1050px;
+  max-width: 1320px;
   margin: 0 auto;
   position: relative;
 }
@@ -3521,14 +3514,13 @@ html[dir="rtl"] .hero .hero-pill {
     font-size: clamp(2.8rem, 9vw, 5rem);
   }
 
-  .hero .hero-desc,
+.hero .hero-desc,
   html[dir="rtl"] .hero .hero-desc {
     margin-right: auto;
     margin-left: auto;
     text-align: center;
   }
-  }
-
+}
   .web-device-toolbar {
     display: flex;
     justify-content: center;
@@ -4379,6 +4371,10 @@ html[dir="rtl"] .hero .hero-pill {
     transform: none;
   }
 
+  .web-project-row .web-showcase-browser {
+    width: 100%;
+  }
+
   .web-project-row .web-device-frame[data-device="desktop"] {
     box-sizing: content-box;
     width: calc(100% - 10px);
@@ -4801,7 +4797,7 @@ html[dir="rtl"] .hero .hero-desc {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
-  max-width: 960px !important;
+  max-width: 1320px !important;
   margin-left: auto !important;
   margin-right: auto !important;
   text-align: center !important;
@@ -4989,4 +4985,98 @@ body.light-mode .web-project-row .web-device-button.is-active {
   border-color: transparent;
   background: linear-gradient(110deg, #7c3aed, #a21caf);
   color: #ffffff;
+}
+/* =========================================================
+   Luxury Animated SVG Waves Background
+   ========================================================= */
+.bg-waves {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wave-svg {
+  position: absolute;
+  bottom: 0;
+  width: 140%;
+  height: 45%;
+  opacity: 0.25;
+  will-change: transform;
+}
+
+.wave-left {
+  left: -15%;
+  animation: waveFloatLeft 16s ease-in-out infinite alternate;
+}
+
+.wave-right {
+  right: -15%;
+  animation: waveFloatRight 20s ease-in-out infinite alternate;
+}
+
+@keyframes waveFloatLeft {
+  0% { transform: translateX(0) translateY(0) scaleY(1); }
+  100% { transform: translateX(4%) translateY(-20px) scaleY(1.06); }
+}
+
+@keyframes waveFloatRight {
+  0% { transform: translateX(0) translateY(0) scaleY(1); }
+  100% { transform: translateX(-4%) translateY(15px) scaleY(1.05); }
+}
+
+body.light-mode .wave-svg {
+  opacity: 0.25;
+}
+```[cite: 6]
+
+**واستبدله بالكود ده:**
+```css
+/* =========================================================
+   Soft Silk Ambient Glow Background (Zero-Glare)
+   ========================================================= */
+.luxury-bg {
+  background:
+    radial-gradient(ellipse 65% 50% at 15% 15%, rgba(124, 58, 237, 0.20) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 55% at 88% 85%, rgba(168, 85, 247, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 45% at 80% 10%, rgba(192, 38, 211, 0.10) 0%, transparent 65%),
+    #05020a !important;
+}
+
+/* تحويل طبقة الموجات إلى إضاءة حريرية ناعمة ومموّهة في الأطراف فقط */
+.bg-waves {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 35% at 20% 2%, rgba(192, 132, 252, 0.11) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 35% at 85% 98%, rgba(217, 70, 239, 0.11) 0%, transparent 60%);
+  filter: blur(45px);
+}
+
+/* إخفاء خطوط الـ SVG الحادة عشان متزغللش العين */
+.wave-svg {
+  display: none !important;
+}
+
+/* تخفيف النقط عشان الخلفية تفضل صافية وهادية زي الصورة */
+.bg-stardust {
+  opacity: 0.2 !important;
+}
+
+/* توافق مع الـ Light Mode */
+body.light-mode .luxury-bg {
+  background:
+    radial-gradient(ellipse 65% 50% at 15% 15%, rgba(124, 58, 237, 0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 55% at 88% 85%, rgba(192, 38, 211, 0.08) 0%, transparent 70%),
+    #faf7ff !important;
+}
+
+body.light-mode .bg-waves {
+  background:
+    radial-gradient(ellipse 80% 35% at 20% 2%, rgba(124, 58, 237, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 35% at 85% 98%, rgba(217, 70, 239, 0.07) 0%, transparent 60%);
 }
