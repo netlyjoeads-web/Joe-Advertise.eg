@@ -3206,7 +3206,7 @@ html[lang="ar"] #services-page .service-desc {
   isolation: isolate;
   overflow: hidden;
   min-height: 100vh;
-  padding: 9rem 4rem 6rem;
+  padding: 7rem 4rem 6rem;
   background-color: #080414;
   background-image:
     linear-gradient(90deg, rgba(5, 3, 12, 0.9) 0%, rgba(5, 3, 12, 0.68) 52%, rgba(5, 3, 12, 0.2) 100%),
@@ -3289,7 +3289,7 @@ html[dir="rtl"] .hero .hero-pill {
 @media (max-width: 1000px) {
   .hero {
     min-height: 88vh;
-    padding: 12rem 1.5rem 5rem !important;
+    padding: 5.5rem 1.5rem 4rem !important;
     background-image:
       linear-gradient(180deg, rgba(5, 3, 12, 0.72), rgba(5, 3, 12, 0.76)),
       url("Neon Purple Silk Waves.png");
