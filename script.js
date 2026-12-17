@@ -726,6 +726,13 @@ document.addEventListener("DOMContentLoaded", function() {
     tablet: { ar: 'تابلت', en: 'Tablet' },
     desktop: { ar: 'كمبيوتر', en: 'Desktop' }
   };
+  const selectedDevices = new Map();
+  const initialDevice = window.matchMedia('(max-width: 700px)').matches ? 'mobile' : 'desktop';
+  const deviceViewports = {
+    desktop: { width: 1280, height: 720 },
+    tablet: { width: 1024, height: 768 },
+    mobile: { width: 390, height: 844 }
+  };
   const showcaseProjects = [
     {
       id: 'bosna',
@@ -838,10 +845,37 @@ document.addEventListener("DOMContentLoaded", function() {
 
 const projectsStack = document.getElementById('web-projects-stack');
   if (projectsStack) {
+    let previewResizeObserver;
+  let previewVisibilityObserver;
+
+    function fitPreviewFrame(row) {
+      const frame = row.querySelector('.web-device-frame');
+      const content = row.querySelector('.web-device-content');
+      const iframe = row.querySelector('.web-live-iframe');
+      const viewport = deviceViewports[frame.dataset.device];
+      const availableWidth = content.clientWidth;
+      const availableHeight = content.clientHeight;
+
+      if (!availableWidth || !availableHeight) return;
+
+      const cropDesktopBottom = frame.dataset.device === 'desktop' && window.matchMedia('(max-width: 700px)').matches;
+      const scale = cropDesktopBottom
+        ? availableWidth / viewport.width
+        : Math.min(availableWidth / viewport.width, availableHeight / viewport.height);
+      iframe.style.width = `${viewport.width}px`;
+      iframe.style.height = `${viewport.height}px`;
+      iframe.style.left = `${cropDesktopBottom ? 0 : (availableWidth - viewport.width * scale) / 2}px`;
+      iframe.style.top = `${cropDesktopBottom ? 0 : (availableHeight - viewport.height * scale) / 2}px`;
+      iframe.style.transform = `scale(${scale})`;
+    }
+
     function renderProjectsStack() {
       const language = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+      if (previewResizeObserver) previewResizeObserver.disconnect();
+      if (previewVisibilityObserver) previewVisibilityObserver.disconnect();
+      document.body.classList.remove('web-preview-active');
       projectsStack.innerHTML = showcaseProjects.map(project => `
-        <article class="web-project-row">
+        <article class="web-project-row" data-project-id="${project.id}">
           <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem;">
             <div>
               <span class="web-showcase-type">${project.type[language]}</span>
@@ -903,9 +937,33 @@ const projectsStack = document.getElementById('web-projects-stack');
         </article>
       `).join('');
 
+      previewResizeObserver = new ResizeObserver(entries => {
+        entries.forEach(entry => {
+          const row = entry.target.closest('.web-project-row');
+          if (row) fitPreviewFrame(row);
+        });
+      });
+      const visiblePreviewFrames = new Set();
+      previewVisibilityObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            visiblePreviewFrames.add(entry.target);
+          } else {
+            visiblePreviewFrames.delete(entry.target);
+          }
+        });
+        document.body.classList.toggle('web-preview-active', visiblePreviewFrames.size > 0);
+      }, { threshold: 0.1 });
+
       projectsStack.querySelectorAll('.web-project-row').forEach(row => {
         const buttons = row.querySelectorAll('.web-device-button');
         const frame = row.querySelector('.web-device-frame');
+        const content = row.querySelector('.web-device-content');
+        const iframe = row.querySelector('.web-live-iframe');
+
+        previewResizeObserver.observe(content);
+        previewVisibilityObserver.observe(frame);
+        iframe.addEventListener('load', () => fitPreviewFrame(row));
 
         function applyDevice(device) {
           buttons.forEach(button => {
@@ -915,11 +973,15 @@ const projectsStack = document.getElementById('web-projects-stack');
           });
           row.dataset.device = device;
           frame.dataset.device = device;
+          requestAnimationFrame(() => fitPreviewFrame(row));
         }
 
-        applyDevice('desktop');
+        applyDevice(selectedDevices.get(row.dataset.projectId) || initialDevice);
         buttons.forEach(btn => {
-          btn.addEventListener('click', () => applyDevice(btn.dataset.device));
+          btn.addEventListener('click', () => {
+            selectedDevices.set(row.dataset.projectId, btn.dataset.device);
+            applyDevice(btn.dataset.device);
+          });
         });
       });
     }

@@ -3914,13 +3914,13 @@ html[dir="rtl"] .hero .hero-pill {
   }
 
   .web-project-row .web-device-frame[data-device="desktop"] {
-    width: 100%;
+    box-sizing: content-box;
+    width: calc(100% - 10px);
     height: auto;
     min-height: 0;
     aspect-ratio: 16 / 9;
     padding: 0;
     border: 5px solid #25222b;
-    border-bottom-width: 8px;
     border-radius: 12px;
     overflow: visible;
     background: #111;
@@ -3982,12 +3982,6 @@ html[dir="rtl"] .hero .hero-pill {
     box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.4);
     transform: translateX(-50%);
     pointer-events: none;
-  }
-
-  .web-project-row .web-device-frame[data-device="tablet"] .web-live-iframe,
-  .web-project-row .web-device-frame[data-device="mobile"] .web-live-iframe {
-    width: calc(100% + 18px);
-    max-width: none;
   }
 
   .web-project-row .web-device-frame[data-device="mobile"] {
@@ -4114,6 +4108,10 @@ html[dir="rtl"] .hero .hero-pill {
       flex: 0 0 auto;
     }
 
+    .web-project-row .web-device-frame[data-device="desktop"] {
+      aspect-ratio: 1280 / 662;
+    }
+
     .web-project-row .web-device-frame[data-device="mobile"] {
       width: min(100%, 360px);
       border-radius: 44px;
@@ -4121,6 +4119,13 @@ html[dir="rtl"] .hero .hero-pill {
 
     .web-project-row .web-device-frame[data-device="mobile"] .web-device-screen {
       border-radius: 30px;
+    }
+
+    body.web-preview-active .callback-float,
+    body.web-preview-active .callback-card,
+    body.web-preview-active .wa-float {
+      visibility: hidden;
+      pointer-events: none;
     }
   }
 
