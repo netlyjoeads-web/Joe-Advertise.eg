@@ -8,6 +8,13 @@ const pagesMap = {
   reviews: 'reviews-page'
 };
 
+const pageTitles = {
+  main: 'Joe Advertise',
+  services: 'Joe Advertise | Services',
+  contact: 'Joe Advertise | Contact US',
+  reviews: 'Joe Advertise | Reviews'
+};
+
 function closeMobileMenu() {
   const navToggle = document.getElementById('nav-toggle');
   if (navToggle) navToggle.checked = false;
@@ -15,6 +22,7 @@ function closeMobileMenu() {
 
 function navigateTo(pageName, addToHistory = true) {
   const targetPage = pagesMap[pageName] ? pageName : 'main';
+  document.title = pageTitles[targetPage];
 
   Object.entries(pagesMap).forEach(([key, elementId]) => {
     const el = document.getElementById(elementId);
@@ -194,7 +202,7 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
     if (callbackInput) callbackInput.placeholder = 'اكتب رقم الواتساب الخاص بك';
     if (exitInput) exitInput.placeholder = 'اكتب رقم الواتساب الخاص بك';
     const cbBadge = document.getElementById('callbackBadgeText');
-    if (cbBadge) cbBadge.textContent = 'نكلمك؟';
+    if (cbBadge) cbBadge.textContent = 'لتفاصيل اكتر !';
     const cbTitle = document.getElementById('callbackCardTitle');
     if (cbTitle) cbTitle.textContent = 'اترك رقم الواتساب الخاص بك';
     const cbSub = document.getElementById('callbackCardSub');
