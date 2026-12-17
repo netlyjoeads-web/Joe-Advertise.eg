@@ -763,6 +763,9 @@ section { padding: 8rem 4rem; }
   line-height: 1.7;
   text-align: center;
 }
+.impact-subtitle span {
+  display: block;
+}
 .impact-card {
   min-height: 210px;
   display: flex;

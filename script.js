@@ -350,12 +350,13 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
 
     const skillsLabel = document.querySelector('#skills .section-label');
     if(skillsLabel) {
-        skillsLabel.childNodes.forEach(node => {
-          if (node.nodeType === Node.TEXT_NODE) node.textContent = ' أثرنا';
-        });
+        const impactLabelText = skillsLabel.querySelector('.impact-label-text');
+        if (impactLabelText) impactLabelText.textContent = 'أثرنا';
         document.querySelector('#skills .section-title').textContent = 'تأثيرنا';
         const impactSubtitle = document.querySelector('.impact-subtitle');
-        if (impactSubtitle) impactSubtitle.textContent = 'نبنيه بثقة، ونقيسه بالنتائج';
+        if (impactSubtitle) {
+          impactSubtitle.innerHTML = '<span>نبنيه بثقة، ونقيسه بالنتائج</span><span>نحن لا نصمم تصاميم أو مواقع فقط. بل نصنع تجارب رقمية تساعد الشركات على النمو.</span>';
+        }
         const metricCards = document.querySelectorAll('#skills .skill-card');
         if(metricCards.length >= 2) {
             metricCards[0].querySelector('.skill-desc').textContent = 'علامة تثق بجو أدفرتيز';
@@ -587,13 +588,14 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
 
     const skillsLabelEn = document.querySelector('#skills .section-label');
     if(skillsLabelEn) {
-        skillsLabelEn.childNodes.forEach(node => {
-          if (node.nodeType === Node.TEXT_NODE) node.textContent = ' AGENCY IMPACT';
-        });
+        const impactLabelTextEn = skillsLabelEn.querySelector('.impact-label-text');
+        if (impactLabelTextEn) impactLabelTextEn.textContent = 'AGENCY IMPACT';
         const skillsTitle = document.querySelector('#skills .section-title');
         if (skillsTitle) skillsTitle.textContent = 'Our Impact';
         const impactSubtitleEn = document.querySelector('.impact-subtitle');
-        if (impactSubtitleEn) impactSubtitleEn.textContent = 'Built on trust. Measured by results.';
+        if (impactSubtitleEn) {
+          impactSubtitleEn.innerHTML = '<span>Built on trust. Measured by results.</span><span>We don\'t just create designs or websites. We build digital experiences that help businesses grow.</span>';
+        }
         const metricCardsEn = document.querySelectorAll('#skills .skill-card');
         if(metricCardsEn.length >= 2) {
             metricCardsEn[0].querySelector('.skill-desc').textContent = 'Businesses Trust Joe Advertise';
