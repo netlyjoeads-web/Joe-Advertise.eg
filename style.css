@@ -4310,3 +4310,230 @@ html[dir="rtl"] .hero .hero-desc {
   margin-left: auto;
   text-align: center;
 }
+.web-device-content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.web-iframe-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 4, 18, 0.25);
+  backdrop-filter: blur(1px);
+  border: none;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.web-iframe-overlay-pill {
+  background: rgba(124, 58, 237, 0.92);
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.45);
+  pointer-events: none;
+}
+
+/* زر الخروج من وضع التصفح للعودة للسكرول */
+.web-iframe-lock-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  display: none;
+  background: rgba(9, 4, 18, 0.85);
+  color: #fff;
+  border: 1px solid rgba(168, 85, 247, 0.6);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* في الوضع المقفول (الافتراضي على الموبايل) */
+.web-device-content.is-locked .web-live-iframe {
+  pointer-events: none;
+}
+
+/* عند التفعيل */
+.web-device-content:not(.is-locked) .web-iframe-overlay {
+  display: none;
+}
+
+.web-device-content:not(.is-locked) .web-iframe-lock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* على الديسكتوب يفضل التصفح شغال مباشرة بدون طبقة */
+@media (min-width: 701px) {
+  .web-iframe-overlay,
+  .web-iframe-lock-btn {
+    display: none !important;
+  }
+  .web-device-content.is-locked .web-live-iframe {
+    pointer-events: auto;
+  }
+}
+
+/* تقليل ارتفاع إطار الموبايل شوية لراحة السكرول */
+@media (max-width: 700px) {
+  .web-device-frame[data-device="mobile"] .web-device-content {
+    max-height: 62vh;
+  }
+}
+/* توسيط الكارت نفسه وإلغاء الفراغ اللي على اليمين */
+.web-project-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  max-width: 960px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
+
+/* توسيط تفاصيل المشروع (العنوان والبادج والوصف) */
+.web-project-row .web-showcase-details {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  width: 100% !important;
+}
+
+/* توسيط الوصف */
+.web-project-row .web-showcase-description {
+  max-width: 650px !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+
+/* توسيط التلات مستطيلات فوق خيارات الأجهزة بأقصى أولوية */
+.web-showcase-features,
+.web-project-row .web-showcase-features {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  align-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 1.25rem auto 1.5rem !important;
+  padding: 0 !important;
+  gap: 0.7rem !important;
+  box-sizing: border-box !important;
+}
+
+.web-showcase-feature,
+.web-project-row .web-showcase-feature {
+  margin: 0 !important;
+}
+
+/* تنسيق كل مستطيل (بادج) عشان يشيل الأيقونة بشكل شيك */
+.web-project-row .web-showcase-feature {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  padding: 0.5rem 0.95rem !important;
+  border: 1px solid rgba(168, 85, 247, 0.35) !important;
+  border-radius: 999px !important;
+  background: rgba(20, 10, 37, 0.88) !important;
+  color: #f3e8ff !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease !important;
+}
+
+.web-project-row .web-showcase-feature:hover {
+  border-color: var(--neon, #d946ef) !important;
+  box-shadow: 0 0 14px rgba(217, 70, 239, 0.28) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* حجم ولون الأيقونات جوه المستطيلات */
+.web-project-row .web-showcase-feature::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0 !important;
+  background-color: #d946ef !important;
+  -webkit-mask-size: contain !important;
+  mask-size: contain !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+}
+
+/* أيقونة 1: Online Ordering (شنطة طلبات) */
+.web-project-row .web-showcase-feature:nth-child(1)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z'/%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z'/%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E") !important;
+}
+
+/* أيقونة 2: 3 Branches (موقع/فروع) */
+.web-project-row .web-showcase-feature:nth-child(2)::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") !important;
+}
+
+/* أيقونة لوحة التحكم */
+.web-project-row .web-showcase-feature[data-icon="admin-dashboard"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='7' height='9' x='3' y='3' rx='1'/%3E%3Crect width='7' height='5' x='14' y='3' rx='1'/%3E%3Crect width='7' height='9' x='14' y='12' rx='1'/%3E%3Crect width='7' height='5' x='3' y='16' rx='1'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='7' height='9' x='3' y='3' rx='1'/%3E%3Crect width='7' height='5' x='14' y='3' rx='1'/%3E%3Crect width='7' height='9' x='14' y='12' rx='1'/%3E%3Crect width='7' height='5' x='3' y='16' rx='1'/%3E%3C/svg%3E") !important;
+}
+
+/* التأكد إن عمود المعاينة واخد العرض الكامل جوه الكارت */
+.web-project-row .web-showcase-preview-column {
+  width: 100% !important;
+}
+/* إجبار التلات مستطيلات تتوسطن بالعرض الكامل للكارت */
+.web-project-row .web-showcase-features,
+.web-showcase-features {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-top: 1.25rem !important;
+  margin-bottom: 1.5rem !important;
+  padding: 0 !important;
+  gap: 0.7rem !important;
+}
+
+.web-project-row .web-project-features {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 1.25rem auto 1.5rem !important;
+  padding: 0 !important;
+  gap: 0.7rem !important;
+  box-sizing: border-box !important;
+}

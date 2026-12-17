@@ -662,7 +662,6 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
   const counters = document.querySelectorAll('.counter-num');
   if (!skillsSection || !counters.length) return;
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let countersStarted = false;
 
   function runCounters() {
@@ -671,12 +670,7 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
 
     counters.forEach(counter => {
       const target = +counter.getAttribute('data-target');
-      if (prefersReducedMotion) {
-        counter.innerText = '+' + target;
-        return;
-      }
-
-      const duration = 1200; // 1.2 ثانية سريعة وسلسة
+      const duration = 4500; 
       let startTime = null;
 
       function updateCount(timestamp) {
@@ -700,7 +694,7 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
         runCounters();
         obs.disconnect();
       }
-    }, { threshold: 0.25 });
+    }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
     observer.observe(skillsSection);
   } else {
     runCounters();
@@ -711,6 +705,21 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
    7. Sliders, Lightbox & Portfolio Filters
    ========================================================= */
 document.addEventListener("DOMContentLoaded", function() {
+  const navToggle = document.getElementById('nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  const navToggleLabel = document.querySelector('.nav-toggle-label');
+
+  document.addEventListener('click', (event) => {
+    if (
+      !navToggle?.checked ||
+      event.target === navToggle ||
+      navLinks?.contains(event.target) ||
+      navToggleLabel?.contains(event.target)
+    ) return;
+
+    closeMobileMenu();
+  });
+
   const deviceLabels = {
     mobile: { ar: 'موبايل', en: 'Mobile' },
     tablet: { ar: 'تابلت', en: 'Tablet' },
@@ -735,7 +744,7 @@ document.addEventListener("DOMContentLoaded", function() {
         en: 'A complete restaurant digital experience designed to showcase the menu, simplify ordering, and connect with customers.'
       },
       features: {
-        ar: ['الطلب أونلاين', '٣ فروع', 'لوحة تحكم'],
+        ar: ['الطلب أونلاين', '٣ فروع', 'لوحة تحكم إدارية'],
         en: ['Online Ordering', '3 Branches', 'Admin Dashboard']
       }
     },
@@ -750,8 +759,8 @@ document.addEventListener("DOMContentLoaded", function() {
         en: 'A modern, responsive website that showcases PartyTime and makes exploring its services simple and engaging.'
       },
       features: {
-        ar: ['تصميم متجاوب', 'عرض الخدمات', 'تجربة تفاعلية'],
-        en: ['Responsive Design', 'Service Showcase', 'Interactive Experience']
+        ar: ['تصميم متجاوب', 'عرض الخدمات', 'تجربة تفاعلية', 'لوحة تحكم إدارية'],
+        en: ['Responsive Design', 'Service Showcase', 'Interactive Experience', 'Admin Dashboard']
       }
     },
     {
@@ -765,8 +774,8 @@ document.addEventListener("DOMContentLoaded", function() {
         en: 'A bilingual online store designed to make browsing products and placing orders simple and engaging.'
       },
       features: {
-        ar: ['متجر ثنائي اللغة', 'تصفح المنتجات', 'طلبات أونلاين'],
-        en: ['Bilingual Store', 'Product Browsing', 'Online Orders']
+        ar: ['متجر ثنائي اللغة', 'تصفح المنتجات', 'طلبات أونلاين', 'لوحة تحكم إدارية'],
+        en: ['Bilingual Store', 'Product Browsing', 'Online Orders', 'Admin Dashboard']
       }
     },
     {
@@ -780,8 +789,8 @@ document.addEventListener("DOMContentLoaded", function() {
         en: 'A custom digital ordering experience that makes exploring the Savor menu and placing an order effortless.'
       },
       features: {
-        ar: ['قائمة الطعام', 'الطلب أونلاين', 'تجربة سلسة'],
-        en: ['Digital Menu', 'Online Ordering', 'Seamless Experience']
+        ar: ['قائمة الطعام', 'الطلب أونلاين', 'تجربة سلسة', 'لوحة تحكم إدارية'],
+        en: ['Digital Menu', 'Online Ordering', 'Seamless Experience', 'Admin Dashboard']
       }
     },
     {
@@ -795,8 +804,8 @@ document.addEventListener("DOMContentLoaded", function() {
         en: 'An interactive restaurant website for Nar & Spice, featuring its menu and online ordering.'
       },
       features: {
-        ar: ['قائمة تفاعلية', 'طلب أونلاين', 'تصميم متجاوب'],
-        en: ['Interactive Menu', 'Online Ordering', 'Responsive Design']
+        ar: ['قائمة تفاعلية', 'طلب أونلاين', 'تصميم متجاوب', 'لوحة تحكم إدارية'],
+        en: ['Interactive Menu', 'Online Ordering', 'Responsive Design', 'Admin Dashboard']
       }
     },
     {
@@ -859,6 +868,13 @@ const projectsStack = document.getElementById('web-projects-stack');
       iframe.style.transform = `scale(${scale})`;
     }
 
+    function renderFeatureBadge(feature) {
+      const icon = ['Admin Dashboard', 'لوحة تحكم', 'لوحة تحكم إدارية'].includes(feature)
+        ? ' data-icon="admin-dashboard"'
+        : '';
+      return `<span class="web-showcase-feature"${icon}>${feature}</span>`;
+    }
+
     function updateProjectsLanguage() {
       const language = document.documentElement.lang === 'ar' ? 'ar' : 'en';
       projectsStack.querySelectorAll('.web-project-row').forEach(row => {
@@ -868,16 +884,15 @@ const projectsStack = document.getElementById('web-projects-stack');
         const typeEl = row.querySelector('.web-showcase-type');
         if (typeEl) typeEl.textContent = project.type[language];
 
-        const openBtn = row.querySelector('.web-open-site');
-        if (openBtn) openBtn.textContent = language === 'ar' ? 'زيارة الموقع' : 'Open Website';
-
+       const openBtn = row.querySelector('.web-open-site');
+if (openBtn) openBtn.textContent = language === 'ar' ? 'زيارة الموقع بالكامل ↗' : 'Open Full Website ↗';
         const descEl = row.querySelector('.web-project-desc');
         if (descEl) descEl.textContent = project.description[language];
 
         const featuresEl = row.querySelector('.web-project-features');
         if (featuresEl) {
           featuresEl.innerHTML = project.features[language]
-            .map(f => `<span class="web-showcase-feature">${f}</span>`)
+            .map(renderFeatureBadge)
             .join('');
         }
       });
@@ -894,14 +909,10 @@ const projectsStack = document.getElementById('web-projects-stack');
             <div>
               <span class="web-showcase-type">${project.type[language]}</span>
               <h4 style="margin: 0.4rem 0 0; font-size: 1.8rem; color: var(--text);">${project.name}</h4>
-            </div>
-            <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="web-open-site" style="margin: 0;">
-              ${language === 'ar' ? 'زيارة الموقع' : 'Open Website'}
-            </a>
-          </div>
+     
           <p class="web-project-desc" style="color: var(--muted); margin-bottom: 1rem; line-height: 1.7;">${project.description[language]}</p>
           <div class="web-project-features" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;">
-            ${project.features[language].map(f => `<span class="web-showcase-feature">${f}</span>`).join('')}
+            ${project.features[language].map(renderFeatureBadge).join('')}
           </div>
 
           <!-- أزرار التبديل بين الكمبيوتر والتابلت والموبايل -->
@@ -941,13 +952,24 @@ const projectsStack = document.getElementById('web-projects-stack');
                 <div class="web-device-island"><span class="web-device-island-camera"></span></div>
 
                 <div class="web-device-screen">
-                  <div class="web-device-content">
+                  <div class="web-device-content is-locked">
                     <iframe src="${project.url}" title="${project.name}" loading="lazy" class="web-live-iframe"></iframe>
+                    <button type="button" class="web-iframe-overlay" aria-label="${language === 'ar' ? 'تفعيل تصفح الموقع' : 'Enable live preview'}">
+                      <span class="web-iframe-overlay-pill">
+                        ${language === 'ar' ? '👆 اضغط لتصفح الموقع' : '👆 Tap to browse'}
+                      </span>
+                    </button>
+                    <button type="button" class="web-iframe-lock-btn">
+                      ${language === 'ar' ? '✕ إغلاق التصفح' : '✕ Exit browse'}
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+          <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="web-open-site" style="margin: 1.5rem auto 0;">
+            ${language === 'ar' ? 'زيارة الموقع بالكامل ↗' : 'Open Full Website ↗'}
+          </a>
         </article>
       `).join('');
 
@@ -970,11 +992,24 @@ const projectsStack = document.getElementById('web-projects-stack');
       }, { threshold: 0.1 });
 
       projectsStack.querySelectorAll('.web-project-row').forEach(row => {
-        const buttons = row.querySelectorAll('.web-device-button');
-        const frame = row.querySelector('.web-device-frame');
-        const content = row.querySelector('.web-device-content');
-        const iframe = row.querySelector('.web-live-iframe');
+       const buttons = row.querySelectorAll('.web-device-button');
+  const frame = row.querySelector('.web-device-frame');
+  const content = row.querySelector('.web-device-content');
+  const iframe = row.querySelector('.web-live-iframe');
 
+  const overlayBtn = row.querySelector('.web-iframe-overlay');
+  const lockBtn = row.querySelector('.web-iframe-lock-btn');
+if (overlayBtn && content) {
+  overlayBtn.addEventListener('click', () => {
+    content.classList.remove('is-locked');
+  });
+}
+
+if (lockBtn && content) {
+  lockBtn.addEventListener('click', () => {
+    content.classList.add('is-locked');
+  });
+}
         previewResizeObserver.observe(content);
         previewVisibilityObserver.observe(frame);
         iframe.addEventListener('load', () => fitPreviewFrame(row));
