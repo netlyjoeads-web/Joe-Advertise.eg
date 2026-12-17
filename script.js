@@ -1689,13 +1689,15 @@ document.addEventListener('click', (e) => {
 
     if (callbackCard) callbackCard.classList.remove('open');
     exitOverlay.classList.add('open');
-    if (exitInput && !isMobile) setTimeout(() => exitInput.focus(), 200);
+    exitOverlay.setAttribute('aria-hidden', 'false');
+    if (exitInput) setTimeout(() => exitInput.focus(), 200);
     return true;
   }
 
   function closeExitPopup() {
     if (!exitOverlay) return;
     exitOverlay.classList.remove('open');
+    exitOverlay.setAttribute('aria-hidden', 'true');
     exitCooldown = true;
     setTimeout(() => { exitCooldown = false; }, 30000); // فترة تهدئة 30 ثانية
   }
@@ -1714,6 +1716,27 @@ document.addEventListener('click', (e) => {
       triggerExitPopup();
     }
   });
+
+  // عند قرب الزائر من نهاية الصفحة تظهر النافذة نفسها على الموبايل والكمبيوتر
+  let bottomPopupTriggered = false;
+  let scrollCheckQueued = false;
+
+  window.addEventListener('scroll', () => {
+    if (scrollCheckQueued) return;
+    scrollCheckQueued = true;
+
+    window.requestAnimationFrame(() => {
+      scrollCheckQueued = false;
+      if (bottomPopupTriggered) return;
+      if (localStorage.getItem('joe_lead_submitted') === '1') return;
+
+      const pageHeight = document.documentElement.scrollHeight;
+      const distanceFromBottom = pageHeight - (window.scrollY + window.innerHeight);
+      if (distanceFromBottom <= 180) {
+        if (triggerExitPopup()) bottomPopupTriggered = true;
+      }
+    });
+  }, { passive: true });
 
   // 2. للموبايل: اعتراض زر الرجوع (Back) لإظهار النافذة عند محاولة الخروج الفعلي
   if (isMobile) {
