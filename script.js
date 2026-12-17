@@ -72,51 +72,7 @@ window.addEventListener('popstate', (e) => {
   navigateTo(initialPage, false);
 })();
 
-/* =========================================================
-   3. Hero Interactive Robot Canvas
-   ========================================================= */
-(function() {
-  const canvas = document.getElementById('robotCanvas');
-  if (!canvas || window.innerWidth <= 1000) return;
-  const ctx = canvas.getContext('2d');
-  let mouseX = canvas.width / 2, mouseY = canvas.height / 2;
-  let targetHeadX = 0, targetHeadY = 0; let currentHeadX = 0, currentHeadY = 0; let t = 0;
 
-  document.addEventListener('mousemove', e => {
-    const rect = canvas.getBoundingClientRect();
-    mouseX = e.clientX - rect.left; mouseY = e.clientY - rect.top;
-  });
-
-  const PURPLE = '#7c3aed'; const PURPLE_L = '#a855f7'; const NEON = '#d946ef'; const DARK = '#120824';
-
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height); t += 0.03;
-    const cx = canvas.width / 2; const cy = canvas.height / 2 + 30; const hover = Math.sin(t) * 12;
-    const dx = (mouseX - canvas.width / 2) / canvas.width; const dy = (mouseY - canvas.height / 2) / canvas.height;
-    targetHeadX = dx * 35; targetHeadY = dy * 25;
-    currentHeadX += (targetHeadX - currentHeadX) * 0.08; currentHeadY += (targetHeadY - currentHeadY) * 0.08;
-    const hx = cx + currentHeadX; const hy = cy - 100 + hover + currentHeadY;
-
-    ctx.save(); ctx.translate(cx, cy + hover); ctx.shadowColor = PURPLE; ctx.shadowBlur = 25;
-    ctx.beginPath(); ctx.roundRect(-65, -30, 130, 120, 15); ctx.fillStyle = DARK; ctx.fill();
-    ctx.strokeStyle = PURPLE; ctx.lineWidth = 3; ctx.stroke(); ctx.shadowBlur = 0;
-    ctx.shadowColor = NEON; ctx.shadowBlur = 20; ctx.beginPath(); ctx.arc(0, 30, 12, 0, Math.PI*2); ctx.fillStyle = NEON; ctx.fill(); ctx.shadowBlur = 0; ctx.restore();
-
-    ctx.save(); ctx.translate(hx, hy);
-    const aura = ctx.createRadialGradient(0, 0, 30, 0, 0, 100); aura.addColorStop(0, 'rgba(217,70,239,0.2)'); aura.addColorStop(1, 'rgba(217,70,239,0)');
-    ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(0, 0, 100, 0, Math.PI*2); ctx.fill();
-    ctx.shadowColor = PURPLE; ctx.shadowBlur = 30; ctx.beginPath(); ctx.roundRect(-60, -55, 120, 110, 20); ctx.fillStyle = DARK; ctx.fill(); ctx.strokeStyle = PURPLE_L; ctx.lineWidth = 3; ctx.stroke(); ctx.shadowBlur = 0;
-
-    const ex = (mouseX - canvas.width/2) / canvas.width * 10; const ey = (mouseY - canvas.height/2) / canvas.height * 8;
-    for (const eyeX of [-25, 25]) {
-      ctx.beginPath(); ctx.roundRect(eyeX - 18, -15, 36, 20, 8); ctx.fillStyle = 'rgba(0,0,0,0.8)'; ctx.fill(); ctx.strokeStyle = PURPLE_L; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.shadowColor = NEON; ctx.shadowBlur = 20; ctx.beginPath(); ctx.arc(eyeX + ex, ey - 5, 6, 0, Math.PI * 2); ctx.fillStyle = NEON; ctx.fill(); ctx.shadowBlur = 0;
-    }
-    ctx.beginPath(); ctx.moveTo(-25, 30); ctx.quadraticCurveTo(0, 30 + Math.sin(t*2)*5, 25, 30); ctx.strokeStyle = PURPLE_L; ctx.lineWidth = 3; ctx.stroke();
-    ctx.restore(); requestAnimationFrame(draw);
-  }
-  draw();
-})();
 
 /* =========================================================
    4. 3D Rotating Gallery Orbit
@@ -175,15 +131,33 @@ window.addEventListener('popstate', (e) => {
     animationFrameId = requestAnimationFrame(animateCarousel);
   }
 
-  const orbitVisibilityObserver = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && animationFrameId === null) {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let isVisible = false;
+
+  function startOrbit() {
+    if (!prefersReducedMotion && isVisible && !document.hidden && animationFrameId === null) {
       animationFrameId = requestAnimationFrame(animateCarousel);
-    } else if (!entry.isIntersecting && animationFrameId !== null) {
+    }
+  }
+
+  function stopOrbit() {
+    if (animationFrameId !== null) {
       cancelAnimationFrame(animationFrameId);
       animationFrameId = null;
     }
+  }
+
+  const orbitVisibilityObserver = new IntersectionObserver(([entry]) => {
+    isVisible = entry.isIntersecting;
+    if (isVisible) startOrbit();
+    else stopOrbit();
   });
   orbitVisibilityObserver.observe(wrapper);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopOrbit();
+    else startOrbit();
+  });
 })();
 
 /* =========================================================
@@ -681,53 +655,57 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
 }
 
 /* =========================================================
-   6. Animated Metrics Counters
+   6. Animated Metrics Counters (Optimized with IntersectionObserver)
    ========================================================= */
-const counters = document.querySelectorAll('.counter-num');
-let countersStarted = false;
-
-function runCounters() {
-  if (countersStarted) return;
-  countersStarted = true;
-  
-  counters.forEach(counter => {
-    counter.innerText = '+0'; 
-    const target = +counter.getAttribute('data-target');
-    const duration = 6000; 
-    let startTime = null;
-
-    function updateCount(timestamp) {
-      if (!startTime) startTime = timestamp;
-      const progress = timestamp - startTime;
-      const percentage = Math.min(progress / duration, 1);
-      const current = Math.floor(percentage * target);
-      counter.innerText = '+' + current;
-      
-      if (percentage < 1) {
-        requestAnimationFrame(updateCount);
-      } else {
-        counter.innerText = '+' + target; 
-      }
-    }
-    requestAnimationFrame(updateCount);
-  });
-}
-
-function checkCounterVisibility() {
+(function initCounters() {
   const skillsSection = document.getElementById('skills');
-  if (skillsSection) {
-    const sectionPos = skillsSection.getBoundingClientRect().top;
-    const screenPos = window.innerHeight;
-    if (sectionPos < screenPos - 100) {
-      runCounters();
-    }
-  }
-}
+  const counters = document.querySelectorAll('.counter-num');
+  if (!skillsSection || !counters.length) return;
 
-setTimeout(() => {
-  window.addEventListener('scroll', checkCounterVisibility);
-  checkCounterVisibility();
-}, 2500);
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let countersStarted = false;
+
+  function runCounters() {
+    if (countersStarted) return;
+    countersStarted = true;
+
+    counters.forEach(counter => {
+      const target = +counter.getAttribute('data-target');
+      if (prefersReducedMotion) {
+        counter.innerText = '+' + target;
+        return;
+      }
+
+      const duration = 1200; // 1.2 ثانية سريعة وسلسة
+      let startTime = null;
+
+      function updateCount(timestamp) {
+        if (!startTime) startTime = timestamp;
+        const progress = Math.min((timestamp - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+        counter.innerText = '+' + Math.floor(eased * target);
+        if (progress < 1) {
+          requestAnimationFrame(updateCount);
+        } else {
+          counter.innerText = '+' + target;
+        }
+      }
+      requestAnimationFrame(updateCount);
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      if (entries[0].isIntersecting) {
+        runCounters();
+        obs.disconnect();
+      }
+    }, { threshold: 0.25 });
+    observer.observe(skillsSection);
+  } else {
+    runCounters();
+  }
+})();
 
 /* =========================================================
    7. Sliders, Lightbox & Portfolio Filters
@@ -881,6 +859,30 @@ const projectsStack = document.getElementById('web-projects-stack');
       iframe.style.transform = `scale(${scale})`;
     }
 
+    function updateProjectsLanguage() {
+      const language = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+      projectsStack.querySelectorAll('.web-project-row').forEach(row => {
+        const project = showcaseProjects.find(p => p.id === row.dataset.projectId);
+        if (!project) return;
+
+        const typeEl = row.querySelector('.web-showcase-type');
+        if (typeEl) typeEl.textContent = project.type[language];
+
+        const openBtn = row.querySelector('.web-open-site');
+        if (openBtn) openBtn.textContent = language === 'ar' ? 'زيارة الموقع' : 'Open Website';
+
+        const descEl = row.querySelector('.web-project-desc');
+        if (descEl) descEl.textContent = project.description[language];
+
+        const featuresEl = row.querySelector('.web-project-features');
+        if (featuresEl) {
+          featuresEl.innerHTML = project.features[language]
+            .map(f => `<span class="web-showcase-feature">${f}</span>`)
+            .join('');
+        }
+      });
+    }
+
     function renderProjectsStack() {
       const language = document.documentElement.lang === 'ar' ? 'ar' : 'en';
       if (previewResizeObserver) previewResizeObserver.disconnect();
@@ -897,8 +899,8 @@ const projectsStack = document.getElementById('web-projects-stack');
               ${language === 'ar' ? 'زيارة الموقع' : 'Open Website'}
             </a>
           </div>
-          <p style="color: var(--muted); margin-bottom: 1rem; line-height: 1.7;">${project.description[language]}</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;">
+          <p class="web-project-desc" style="color: var(--muted); margin-bottom: 1rem; line-height: 1.7;">${project.description[language]}</p>
+          <div class="web-project-features" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem;">
             ${project.features[language].map(f => `<span class="web-showcase-feature">${f}</span>`).join('')}
           </div>
 
@@ -999,7 +1001,7 @@ const projectsStack = document.getElementById('web-projects-stack');
     }
 
     renderProjectsStack();
-    new MutationObserver(renderProjectsStack).observe(document.documentElement, {
+    new MutationObserver(updateProjectsLanguage).observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['lang']
     });
@@ -1144,8 +1146,15 @@ sliderTrack.innerHTML = reviews.map(r => {
 
   function resetAutoSlide(reviews) {
     clearInterval(autoSlideTimer);
-    if (reviews.length > 1) autoSlideTimer = setInterval(() => showReview(currentReview + 1, reviews), 4500);
+    if (reviews.length > 1 && !document.hidden) {
+      autoSlideTimer = setInterval(() => showReview(currentReview + 1, reviews), 4500);
+    }
   }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearInterval(autoSlideTimer);
+    else if (window.clientReviews && window.clientReviews.length > 1) resetAutoSlide(window.clientReviews);
+  });
 
   if (prevBtn && nextBtn) {
     prevBtn.addEventListener('click', () => { showReview(currentReview - 1, window.clientReviews || []); resetAutoSlide(window.clientReviews || []); });
@@ -1181,33 +1190,45 @@ sliderTrack.innerHTML = reviews.map(r => {
   }
 
   async function loadReviews() {
-    const { data, error } = await sb
-      .from('reviews')
-      .select('*')
-      .eq('is_approved', true)
-      .order('created_at', { ascending: false });
-    
-    if (error) {
-      if (grid) grid.innerHTML = `<div class="reviews-empty">${isArabic ? 'تعذر تحميل الآراء حاليًا' : 'Could not load reviews right now'}</div>`;
-      return;
+    const statusEl = document.getElementById('reviewsSliderStatus');
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 6000);
+
+    try {
+      const { data, error } = await sb
+        .from('reviews')
+        .select('*')
+        .eq('is_approved', true)
+        .order('created_at', { ascending: false })
+        .abortSignal(controller.signal);
+
+      clearTimeout(timeoutId);
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        if (grid) grid.innerHTML = `<div class="reviews-empty" id="reviewsEmptyMsg">${isArabic ? 'لسه مفيش آراء، كن أول من يشارك رأيه' : 'No reviews yet — be the first to share yours'}</div>`;
+        renderReviewSlider([]);
+        return;
+      }
+      window.clientReviews = data;
+      renderReviewSlider(data);
+      resetAutoSlide(data);
+      const reviewsMarkup = data.map(r => `
+        <div class="review-card">
+          <div class="review-stars">${'★'.repeat(r.rating || 5)}${'☆'.repeat(5 - (r.rating || 5))}</div>
+          <div class="review-text">${escapeHtml(r.comment)}</div>
+          <div class="review-name">${escapeHtml(r.name)}</div>
+          <div class="review-date">${timeAgo(r.created_at)}</div>
+        </div>
+      `).join('');
+      if (grid) grid.innerHTML = reviewsMarkup;
+    } catch (err) {
+      clearTimeout(timeoutId);
+      const errMsg = isArabic ? 'تعذر تحميل الآراء حاليًا' : 'Could not load reviews right now';
+      if (grid) grid.innerHTML = `<div class="reviews-empty">${errMsg}</div>`;
+      if (statusEl) statusEl.textContent = errMsg;
     }
-    if (!data || data.length === 0) {
-      if (grid) grid.innerHTML = `<div class="reviews-empty" id="reviewsEmptyMsg">${isArabic ? 'لسه مفيش آراء، كن أول من يشارك رأيه' : 'No reviews yet — be the first to share yours'}</div>`;
-      renderReviewSlider([]);
-      return;
-    }
-    window.clientReviews = data;
-    renderReviewSlider(data);
-    resetAutoSlide(data);
-    const reviewsMarkup = data.map(r => `
-      <div class="review-card">
-        <div class="review-stars">${'★'.repeat(r.rating || 5)}${'☆'.repeat(5 - (r.rating || 5))}</div>
-        <div class="review-text">${escapeHtml(r.comment)}</div>
-        <div class="review-name">${escapeHtml(r.name)}</div>
-        <div class="review-date">${timeAgo(r.created_at)}</div>
-      </div>
-    `).join('');
-    if (grid) grid.innerHTML = reviewsMarkup;
   }
 
   form.addEventListener('submit', async function(e) {
@@ -1242,7 +1263,25 @@ sliderTrack.innerHTML = reviews.map(r => {
     loadReviews();
   });
 
-  loadReviews();
+const reviewsPreviewSection = document.getElementById('client-reviews-preview');
+  let reviewsLoaded = false;
+  function loadReviewsOnce() {
+    if (reviewsLoaded) return;
+    reviewsLoaded = true;
+    loadReviews();
+  }
+
+  if (reviewsPreviewSection && 'IntersectionObserver' in window) {
+    const revObserver = new IntersectionObserver((entries, obs) => {
+      if (entries[0].isIntersecting) {
+        loadReviewsOnce();
+        obs.disconnect();
+      }
+    }, { rootMargin: '200px' });
+    revObserver.observe(reviewsPreviewSection);
+  } else {
+    loadReviewsOnce();
+  }
 })();
 
 // دالة لتغيير الوضع الليلي / النهاري وحفظه
@@ -1646,15 +1685,6 @@ document.addEventListener('click', (e) => {
     });
   }
 })();
-const botFace = document.getElementById('botFaceFeatures');
-if (botFace) {
-  document.addEventListener('mousemove', (e) => {
-    const x = (e.clientX / window.innerWidth - 0.5) * 18;
-    const y = (e.clientY / window.innerHeight - 0.5) * 14;
-    botFace.style.transform = `translate(${x}px, ${y}px)`;
-  });
-}
-
 if ('IntersectionObserver' in window) {
   const revealTargets = document.querySelectorAll('#web-dev-section .web-value-card');
   const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -1672,9 +1702,10 @@ if ('IntersectionObserver' in window) {
     revealObserver.observe(element);
   });
 }
+
 (function initBgSpotlight() {
   const spotlight = document.getElementById('bgSpotlight');
-  if (!spotlight || window.matchMedia('(pointer: coarse)').matches) return;
+  if (!spotlight || window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   let ticking = false;
   document.addEventListener('mousemove', (e) => {
