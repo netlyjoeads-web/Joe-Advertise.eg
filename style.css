@@ -742,7 +742,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; padding: 1.5rem 
 .reason-item:hover { border-color: var(--accent2); background: rgba(124, 58, 237, 0.1); transform: translateX(-5px); }
 .reason-num { width: 40px; height: 40px; border-radius: 50%; background: var(--accent1); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 1.2rem; flex-shrink: 0; box-shadow: 0 0 15px var(--accent1); }
 .reason-body h4 { font-family: 'Outfit', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
-.reason-body p { color: var(--muted); font-size: 0.95rem;text-align: justify; line-height: 1.7; direction: rtl; margin: 0;}
+.reason-body p { color: var(--muted); font-size: 0.95rem; text-align: start; line-height: 1.7; direction: rtl; margin: 0;}
 
 section { padding: 8rem 4rem; }
 .section-inner { max-width: 1200px; margin: 0 auto; }

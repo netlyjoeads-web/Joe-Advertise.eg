@@ -384,14 +384,14 @@ if (btnOutline) btnOutline.innerHTML = '<span class="arrow-box">↗</span> اس�
 
     const reasonCards = document.querySelectorAll('.reason-item');
     if(reasonCards.length >= 3) {
-        reasonCards[0].querySelector('h4').textContent = 'شراكة ومرونة تامة — Partnership';
-        reasonCards[0].querySelector('p').textContent = 'نحن لا ننفذ التصميم ونختفي. سيكون هناك تواصل دائم ومستمر طوال فترة العمل مع مرونة تامة في التعديلات للوصول إلى النتيجة التي ترضيك 100%، دعمنا مستمر حتى بعد تسليم العمل لضمان استقرار هويتك البصرية.';
+        reasonCards[0].querySelector('h4').textContent = 'تصميم جرافيك — هوية متكاملة تنبض بالثقة';
+        reasonCards[0].querySelector('p').textContent = 'نحوّل أفكار علامتك التجارية إلى هوية بصرية متكاملة وتصميمات جرافيك مؤثرة للسوشيال ميديا والإعلانات والطباعة، تجمع بين الإبداع والوضوح الاستراتيجي لبناء حضور قوي يعزز الوعي ويشجع جمهورك على التفاعل والتحويل.';
 
-        reasonCards[1].querySelector('h4').textContent = 'سرعة وإنجاز — Efficiency';
-        reasonCards[1].querySelector('p').textContent = 'نقدر قيمة الوقت في البيزنس. بمجرد اعتماد الأفكار واستلام تفاصيل المشروع، يبدأ التنفيذ فوراً لضمان تسليمك في وقت قياسي دون أي تنازل عن الجودة والاحترافية.';
+        reasonCards[1].querySelector('h4').textContent = 'تطوير المواقع الإلكترونية — تجربة رقمية استثنائية';
+        reasonCards[1].querySelector('p').textContent = 'نصمم ونطوّر مواقع عصرية وسريعة ومتجاوبة تعكس احترافية مشروعك وتسهل رحلة المستخدم. من صفحات الهبوط إلى المواقع التعريفية والمتاجر الإلكترونية، نوازن بين الجمال والأداء وتجربة المستخدم الداعمة لأهدافك التجارية.';
 
-        reasonCards[2].querySelector('h4').textContent = 'تصاميم تبيع — Direct Response';
-        reasonCards[2].querySelector('p').textContent = 'هدفنا ليس مجرد تقديم "تصميم جميل"، بل تصميم يحل مشكلة الاعلانية يوصل رسالة يحكي قصة. سنقترح عليك أفكاراً وزوايا باستمرار للعب على سيكيولوجية العميل وتخدم رسالتك لضمان الوصول لأعلى وأفضل نتيجة ممكنة.';
+        reasonCards[2].querySelector('h4').textContent = 'إعلانات بالذكاء الاصطناعي — إبداع سينمائي مؤثر';
+        reasonCards[2].querySelector('p').textContent = 'ننتج مشاهد إعلانية سينمائية ومحتوى بصري مبتكر باستخدام أحدث تقنيات الذكاء الاصطناعي. نبني كل فكرة حول رسالة تسويقية واضحة، لتحقيق جذب أكبر للانتباه وسرد قصة علامتك ورفع أداء حملاتك عبر مختلف المنصات.';
     }
 
     const backBtns = document.querySelectorAll('.back-btn');
@@ -617,14 +617,14 @@ if (btnOutlineEn) btnOutlineEn.innerHTML = '<span class="arrow-box">↗</span> E
 
     const reasonCardsEn = document.querySelectorAll('.reason-item');
     if(reasonCardsEn.length >= 3) {
-        reasonCardsEn[0].querySelector('h4').textContent = 'True Partnership & Flexibility';
-        reasonCardsEn[0].querySelector('p').textContent = 'We don\'t just design and disappear. We maintain constant communication with full flexibility in revisions until you are 100% satisfied. Our support continues even after delivery to ensure your brand\'s stability.';
+        reasonCardsEn[0].querySelector('h4').textContent = 'Graphic Design — A Confident, Complete Brand Identity';
+        reasonCardsEn[0].querySelector('p').textContent = 'We transform your brand\'s ideas into cohesive visual identities and impactful graphic designs for social media, advertising, and print. We combine creativity with strategic clarity to strengthen recognition and inspire your audience to engage and convert.';
 
-        reasonCardsEn[1].querySelector('h4').textContent = 'Speed & Efficiency';
-        reasonCardsEn[1].querySelector('p').textContent = 'We value time in business. Once ideas are approved, execution begins immediately to ensure record-time delivery without compromising on quality or professionalism.';
+        reasonCardsEn[1].querySelector('h4').textContent = 'Web Design & Development — Exceptional Digital Experiences';
+        reasonCardsEn[1].querySelector('p').textContent = 'We create modern, fast, and responsive websites that reflect your brand\'s professionalism and make every user journey effortless. From landing pages to portfolio websites and online stores, we balance refined aesthetics, performance, and measurable business goals.';
 
-        reasonCardsEn[2].querySelector('h4').textContent = 'Designs That Sell (Direct Response)';
-        reasonCardsEn[2].querySelector('p').textContent = 'Our goal isn\'t just a "beautiful design", but a design that solves a marketing problem and tells a story. We will constantly suggest ideas to leverage customer psychology and achieve the highest possible conversion rates.';
+        reasonCardsEn[2].querySelector('h4').textContent = 'AI-Powered Ads — Cinematic Creative Impact';
+        reasonCardsEn[2].querySelector('p').textContent = 'We produce cinematic advertising scenes and innovative visual content using the latest AI technologies. Every concept is grounded in a clear marketing message and designed to capture attention, tell your brand story, and elevate the performance of campaigns across every platform.';
     }
 
     const backBtnsEn = document.querySelectorAll('.back-btn');
