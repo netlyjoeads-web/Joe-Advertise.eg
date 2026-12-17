@@ -574,6 +574,11 @@ h1, h2, h3, .nav-logo, .hero-name, .section-title, .service-name, .exp-title, .c
   transition: opacity 0.3s ease;
 }
 
+.bg-waves,
+.wave-svg {
+  display: none !important;
+}
+
 @keyframes orbDrift1 {
   0% { transform: translate(0, 0) scale(1); }
   100% { transform: translate(90px, 70px) scale(1.15); }
@@ -4993,47 +4998,4 @@ body.light-mode .web-project-row .web-device-button.is-active {
   border-color: transparent;
   background: linear-gradient(110deg, #7c3aed, #a21caf);
   color: #ffffff;
-}
-/* =========================================================
-   Luxury Animated SVG Waves Background
-   ========================================================= */
-.bg-waves {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.wave-svg {
-  position: absolute;
-  bottom: 0;
-  width: 140%;
-  height: 45%;
-  opacity: 0.25;
-  will-change: transform;
-}
-
-.wave-left {
-  left: -15%;
-  animation: waveFloatLeft 16s ease-in-out infinite alternate;
-}
-
-.wave-right {
-  right: -15%;
-  animation: waveFloatRight 20s ease-in-out infinite alternate;
-}
-
-@keyframes waveFloatLeft {
-  0% { transform: translateX(0) translateY(0) scaleY(1); }
-  100% { transform: translateX(4%) translateY(-20px) scaleY(1.06); }
-}
-
-@keyframes waveFloatRight {
-  0% { transform: translateX(0) translateY(0) scaleY(1); }
-  100% { transform: translateX(-4%) translateY(15px) scaleY(1.05); }
-}
-
-body.light-mode .wave-svg {
-  opacity: 0.25;
 }
